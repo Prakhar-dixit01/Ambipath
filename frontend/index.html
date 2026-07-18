@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ambipath Admissions & Career Counseling | Guiding Your Future 2026-27</title>
   <meta name="description" content="Expert career counseling and admission support for 10th, 12th, UG, PG and Study Abroad. Free counseling session available." />
+  <meta name="keywords" content="career counseling, college admission 2026, private medical colleges, private engineering colleges, study abroad" />
+  
+  <!-- OpenGraph Metadata for social sharing -->
+  <meta property="og:title" content="Ambipath Admissions & Career Counseling" />
+  <meta property="og:description" content="Secure your admission in top private and deemed universities. Direct expert support." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80" />
+  <meta property="og:url" content="https://ambipath.com" />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -317,16 +326,34 @@
     .states-intro { text-align: center; margin-bottom: 44px; }
     .states-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin-bottom: 56px; }
 
+    /* Custom modern scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+      border: 2px solid #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--blue-400);
+    }
+
     /* State card — monument photo with overlay */
     .state-card {
       border-radius: 18px; overflow: hidden; cursor: pointer;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.14);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
       transition: all 0.35s cubic-bezier(.25,.8,.25,1);
       border: 2.5px solid transparent; background: #0d2b6b;
       position: relative; aspect-ratio: 4/3;
     }
-    .state-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 20px 56px rgba(26,86,219,0.22); border-color: var(--blue-400); }
-    .state-card.active { border-color: var(--gold); box-shadow: 0 12px 40px rgba(245,158,11,0.3); }
+    .state-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 15px 35px rgba(26,86,219,0.18); border-color: var(--blue-400); }
+    .state-card.active { border-color: var(--gold); box-shadow: 0 12px 40px rgba(245,158,11,0.25); }
     .state-card-img {
       width: 100%; height: 100%; object-fit: cover; display: block;
       position: absolute; inset: 0;
@@ -1241,6 +1268,27 @@
     </div>
   </div>
 
+  <!-- EXAM COUNTDOWN WIDGET -->
+  <div style="background:linear-gradient(135deg,#0d2b6b 0%,#1a56db 60%,#3b82f6 100%);padding:28px 0;overflow:hidden;position:relative">
+    <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border:40px solid rgba(255,255,255,0.04);border-radius:50%"></div>
+    <div style="position:absolute;bottom:-60px;left:-20px;width:180px;height:180px;border:35px solid rgba(255,255,255,0.03);border-radius:50%"></div>
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+        <div style="color:white">
+          <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:0.7;margin-bottom:4px">⏳ Countdown</div>
+          <div style="font-size:20px;font-weight:700">JEE Main 2027 Preparation Starts Now</div>
+          <div style="font-size:13px;opacity:0.7;margin-top:4px">Don't wait — book your free counseling session today</div>
+        </div>
+        <div id="examCountdown" style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);padding:16px 24px;border-radius:16px;border:1px solid rgba(255,255,255,0.15);backdrop-filter:blur(10px)">
+          <span style="color:rgba(255,255,255,0.6);font-size:14px">Loading countdown...</span>
+        </div>
+        <button onclick="showPage('enquiry')" style="padding:12px 26px;background:#f59e0b;color:#0d2b6b;border:none;border-radius:50px;font-weight:700;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;white-space:nowrap" onmouseover="this.style.background='#fbbf24';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#f59e0b';this.style.transform='translateY(0)'">
+          📚 Book Free Session
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- SERVICES -->
   <section class="services">
     <div class="container">
@@ -1390,6 +1438,65 @@
       </div>
     </div>
   </section>
+
+  <!-- TRUSTED BY MARQUEE STRIP -->
+  <div style="background:var(--gray-50);border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);padding:18px 0;overflow:hidden;position:relative">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:80px;background:linear-gradient(to right,var(--gray-50),transparent);z-index:2"></div>
+    <div style="position:absolute;right:0;top:0;bottom:0;width:80px;background:linear-gradient(to left,var(--gray-50),transparent);z-index:2"></div>
+    <div style="display:flex;align-items:center;gap:0;animation:marqueeScroll 30s linear infinite;white-space:nowrap" id="marqueeTrack">
+      <span style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:2px;text-transform:uppercase;padding:0 28px;flex-shrink:0">🎓 Students Guided From:</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Delhi</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Mumbai</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Lucknow</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Bangalore</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Hyderabad</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Pune</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Jaipur</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Chandigarh</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Ahmedabad</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Chennai</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Patna</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Kolkata</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Bhopal</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Kanpur</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Varanasi</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">✈️ UK, Canada, USA, Australia</span>
+      <!-- Duplicate for seamless scroll -->
+      <span style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:2px;text-transform:uppercase;padding:0 28px;flex-shrink:0">🎓 Students Guided From:</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Delhi</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Mumbai</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Lucknow</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Bangalore</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Hyderabad</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">📍 Chandigarh</span>
+      <span style="color:var(--gray-300)">•</span>
+      <span style="color:var(--blue-700);font-weight:600;font-size:13px;padding:0 20px;flex-shrink:0">✈️ UK, Canada, USA, Australia</span>
+    </div>
+  </div>
+  <style>
+    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    #marqueeTrack:hover { animation-play-state: paused; }
+  </style>
 
   <!-- CTA BAND -->
   <section class="cta-band">
@@ -1597,6 +1704,15 @@
           <h2 class="section-title" style="text-align:center">Choose Your State & Explore Top Colleges</h2>
           <p class="section-sub" style="margin:0 auto;text-align:center">Click on your state to explore top colleges available for admissions 2026-27</p>
         </div>
+        
+        <!-- Premium Dynamic State search bar -->
+        <div style="max-width: 500px; margin: -10px auto 30px; padding: 0 20px; position: relative;">
+          <input type="text" id="stateSearchInput" placeholder="🔍 Search your state (e.g. Goa, Maharashtra...)" 
+            style="width:100%; padding:14px 20px 14px 44px; border:1.5px solid var(--gray-200); border-radius:30px; font-size:14px; font-family:'DM Sans', sans-serif; outline:none; box-shadow:var(--shadow-sm); transition:all 0.3s;"
+            oninput="filterStatesGrid()">
+          <span style="position:absolute; left:36px; top:50%; transform:translateY(-50%); color:var(--gray-400); pointer-events:none; font-size:16px;"></span>
+        </div>
+
         <div class="states-grid" id="statesGrid">
           <!-- States will be rendered by JS -->
         </div>
@@ -1609,6 +1725,22 @@
             </div>
             <button class="btn btn-primary" style="padding:9px 18px;font-size:13px;margin-left:auto" onclick="openStateCollegeHelp()">Get Admission Help</button>
           </div>
+
+          <!-- Dynamic search and category filter bar for colleges -->
+          <div style="background:var(--gray-50); padding:16px 20px; border-radius:12px; margin-bottom:20px; display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; border:1px solid var(--gray-200);">
+            <input type="text" id="collegeSearchInput" placeholder="🔍 Search colleges by name..." 
+              style="max-width:300px; width:100%; padding:10px 16px; border:1.5px solid var(--gray-200); border-radius:30px; font-size:13px; font-family:'DM Sans', sans-serif; outline:none; background:white;"
+              oninput="filterStateCollegesList()">
+            
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="collegeCatTabs">
+              <button class="btn" style="padding:6px 14px; font-size:12px; border-radius:50px; background:var(--blue-700); color:white; border:none; cursor:pointer;" onclick="filterCollegeCategory('All', this)">All</button>
+              <button class="btn" style="padding:6px 14px; font-size:12px; border-radius:50px; background:white; color:var(--gray-700); border:1px solid var(--gray-200); cursor:pointer;" onclick="filterCollegeCategory('Engineering', this)">Engineering</button>
+              <button class="btn" style="padding:6px 14px; font-size:12px; border-radius:50px; background:white; color:var(--gray-700); border:1px solid var(--gray-200); cursor:pointer;" onclick="filterCollegeCategory('Medical', this)">Medical</button>
+              <button class="btn" style="padding:6px 14px; font-size:12px; border-radius:50px; background:white; color:var(--gray-700); border:1px solid var(--gray-200); cursor:pointer;" onclick="filterCollegeCategory('Management', this)">Management</button>
+              <button class="btn" style="padding:6px 14px; font-size:12px; border-radius:50px; background:white; color:var(--gray-700); border:1px solid var(--gray-200); cursor:pointer;" onclick="filterCollegeCategory('Private', this)">Universities</button>
+            </div>
+          </div>
+
           <div class="state-colleges-grid" id="stateCollegesGrid"></div>
         </div>
       </div>
@@ -1753,6 +1885,41 @@
               <div class="cd-timeline" id="cdTimeline"></div>
             </div>
           </div>
+
+          <!-- Placement Highlights Card -->
+          <div class="cd-card">
+            <div class="cd-card-header" style="border-bottom: 2px solid var(--blue-50); padding-bottom: 12px; margin-bottom: 16px;">
+              <div class="cd-card-icon">
+                <svg width="18" height="18" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              </div>
+              <div class="cd-card-title" style="color: var(--blue-900);">Placement Highlights & Recruiter Net</div>
+            </div>
+            <div class="cd-card-body">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                <div style="background: #f0fdf4; border-radius: 12px; padding: 16px; border: 1px solid #d1fae5; text-align: center;">
+                  <div style="font-size: 11px; font-weight: 700; color: #065f46; text-transform: uppercase; letter-spacing: 0.5px;">Highest Package</div>
+                  <div style="font-size: 20px; font-weight: 800; color: #047857; margin-top: 4px;" id="cdPlacHighest">36 - 45 LPA</div>
+                </div>
+                <div style="background: #eff6ff; border-radius: 12px; padding: 16px; border: 1px solid #dbeafe; text-align: center;">
+                  <div style="font-size: 11px; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.5px;">Average Package</div>
+                  <div style="font-size: 20px; font-weight: 800; color: #1d4ed8; margin-top: 4px;" id="cdPlacAvg">6.5 - 8.5 LPA</div>
+                </div>
+                <div style="background: #fffbeb; border-radius: 12px; padding: 16px; border: 1px solid #fef3c7; text-align: center;">
+                  <div style="font-size: 11px; font-weight: 700; color: #92400e; text-transform: uppercase; letter-spacing: 0.5px;">Placement Rate</div>
+                  <div style="font-size: 20px; font-weight: 800; color: #b45309; margin-top: 4px;">92% +</div>
+                </div>
+              </div>
+              <div style="font-size: 12px; color: var(--gray-500); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Top Recruiters on Campus</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="cdRecruitersList">
+                <span style="background: var(--gray-100); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gray-700);">Microsoft</span>
+                <span style="background: var(--gray-100); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gray-700);">Amazon</span>
+                <span style="background: var(--gray-100); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gray-700);">TCS</span>
+                <span style="background: var(--gray-100); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gray-700);">Cognizant</span>
+                <span style="background: var(--gray-100); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gray-700);">Wipro</span>
+                <span style="background: var(--gray-100); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gray-700);">Infosys</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- RIGHT: Sidebar -->
@@ -1776,6 +1943,19 @@
             <div class="cd-quick-stat"><span class="cd-quick-stat-label">Admission Year</span><span class="cd-quick-stat-val">2026-27</span></div>
             <div class="cd-quick-stat"><span class="cd-quick-stat-label">Eligibility</span><span class="cd-quick-stat-val" id="cdStatElig">—</span></div>
             <div class="cd-quick-stat"><span class="cd-quick-stat-label">Fee Range</span><span class="cd-quick-stat-val" id="cdStatFees">Contact us</span></div>
+          </div>
+
+          <!-- Scholarship Assistance Info Panel -->
+          <div class="cd-sidebar-card" style="border: 1px solid #dbeafe; background: #f8fafc;">
+            <div class="cd-sidebar-title" style="color: var(--blue-900); display: flex; align-items: center; gap: 8px;">
+              <span>🏆</span> Scholarship Guidance
+            </div>
+            <div style="font-size: 13px; color: var(--gray-600); margin-bottom: 12px; line-height: 1.6;">
+              Scholarship criteria vary by college. Waiver structures are based on entrance ranks (JEE, NEET, BITSAT), board marks, or need-based criteria.
+            </div>
+            <button class="btn btn-secondary" style="width: 100%; padding: 10px; font-size: 13px; border-radius: 8px; font-weight: 700; text-align: center; border-color: var(--blue-600); color: var(--blue-700);" onclick="openEnquiryWithCollege('Scholarship Inquiry')">
+              Check Scholarship Criteria →
+            </button>
           </div>
 
           <!-- Contact Us -->
@@ -2340,8 +2520,20 @@
       <div class="auth-title">Welcome Back!</div>
       <div class="auth-sub">Sign in to your Ambipath account</div>
       <div id="loginAlert" style="display:none"></div>
+      <!-- Google Sign-In -->
+      <button class="google-auth-btn" onclick="signInWithGoogle()" id="googleLoginBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.2H42V20H24v8h11.3C33.7 32.5 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.2 6.5 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.8z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 12 24 12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.2 6.5 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.3 0-9.7-3.5-11.3-8.3l-6.5 5C9.5 39.5 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.2H42V20H24v8h11.3c-.8 2.4-2.3 4.4-4.3 5.8l6.2 5.2C36.9 36.7 44 31 44 24c0-1.3-.1-2.6-.4-3.8z"/></svg>
+        Continue with Google
+      </button>
+      <div class="divider">or</div>
       <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" id="loginEmail" placeholder="your@email.com"></div>
-      <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" id="loginPassword" placeholder="Your password"></div>
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+          <label class="form-label" style="margin-bottom:0">Password</label>
+          <button class="auth-switch-link" onclick="showForgotPassword()" style="font-size:12px">Forgot Password?</button>
+        </div>
+        <input type="password" class="form-input" id="loginPassword" placeholder="Your password">
+      </div>
       <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="submitLogin()" id="loginBtn">Sign In</button>
       <div class="divider">or</div>
       <button class="btn" style="width:100%;justify-content:center;background:var(--blue-50);color:var(--blue-700);padding:13px" onclick="showPage('enquiry')"> Book Free Counseling Instead</button>
@@ -2359,6 +2551,12 @@
       <div class="auth-title">Create Account</div>
       <div class="auth-sub">Join thousands of students on Ambipath</div>
       <div id="registerAlert" style="display:none"></div>
+      <!-- Google Sign-Up -->
+      <button class="google-auth-btn" onclick="signInWithGoogle()" id="googleRegisterBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.2H42V20H24v8h11.3C33.7 32.5 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.2 6.5 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.8z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 12 24 12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.2 6.5 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.3 0-9.7-3.5-11.3-8.3l-6.5 5C9.5 39.5 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.2H42V20H24v8h11.3c-.8 2.4-2.3 4.4-4.3 5.8l6.2 5.2C36.9 36.7 44 31 44 24c0-1.3-.1-2.6-.4-3.8z"/></svg>
+        Sign up with Google
+      </button>
+      <div class="divider">or fill details</div>
       <div class="form-row"><div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" id="regName" placeholder="Your name"></div><div class="form-group"><label class="form-label">Phone *</label><input type="tel" class="form-input" id="regPhone" placeholder="10-digit" maxlength="10"></div></div>
       <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="regEmail" placeholder="your@email.com"></div>
       <div class="form-group"><label class="form-label">Password * (min 6 characters)</label><input type="password" class="form-input" id="regPassword" placeholder="Create password"></div>
@@ -2378,11 +2576,18 @@
       <span class="admin-sidebar-label">Leads</span>
       <button class="admin-sidebar-item" onclick="switchAdminTab('leads',this)"><span class="admin-sidebar-icon"></span> All Enquiries</button>
       <span class="admin-sidebar-label">Users</span>
-      <button class="admin-sidebar-item" onclick="switchAdminTab('users',this)"><span class="admin-sidebar-icon"></span> Registered Users</button>
-      <button class="admin-sidebar-item" onclick="switchAdminTab('logins',this)"><span class="admin-sidebar-icon"></span> Login Users</button>
+      <button class="admin-sidebar-item" onclick="switchAdminTab('users',this)"><span class="admin-sidebar-icon">👥</span> Registered Users</button>
+      <button class="admin-sidebar-item" onclick="switchAdminTab('logins',this)"><span class="admin-sidebar-icon">🕐</span> Login Activity</button>
+      <span class="admin-sidebar-label">Bookings</span>
+      <button class="admin-sidebar-item" onclick="switchAdminTab('appointments',this)"><span class="admin-sidebar-icon">📅</span> Appointments <span id="apptBadge" style="background:var(--gold);color:#000;border-radius:50px;font-size:10px;padding:1px 6px;margin-left:4px;display:none"></span></button>
+      <span class="admin-sidebar-label">Content</span>
+      <button class="admin-sidebar-item" onclick="switchAdminTab('blog',this)"><span class="admin-sidebar-icon">📝</span> Blog / Articles</button>
+      <button class="admin-sidebar-item" onclick="switchAdminTab('testimonials',this)"><span class="admin-sidebar-icon">⭐</span> Testimonials</button>
+      <span class="admin-sidebar-label">Reports</span>
+      <button class="admin-sidebar-item" onclick="switchAdminTab('analytics',this)"><span class="admin-sidebar-icon">📊</span> Analytics</button>
       <span class="admin-sidebar-label">Actions</span>
-      <button class="admin-sidebar-item" onclick="exportLeadsCSV()"><span class="admin-sidebar-icon"></span> Export CSV</button>
-      <button class="admin-sidebar-item" onclick="adminLogout()"><span class="admin-sidebar-icon"></span> Logout</button>
+      <button class="admin-sidebar-item" onclick="exportLeadsCSV()"><span class="admin-sidebar-icon">📥</span> Export CSV</button>
+      <button class="admin-sidebar-item" onclick="adminLogout()"><span class="admin-sidebar-icon">🚪</span> Logout</button>
     </div>
     <div class="admin-main">
       <div id="admin-tab-dashboard">
@@ -2467,6 +2672,27 @@
     <div class="footer-bottom"><div class="footer-copy">© 2026 Ambipath Admissions & Career Counseling. All rights reserved.</div><div style="font-size:12px;color:rgba(255,255,255,0.3)">Admissions 2026-27 Open</div></div>
   </div>
 </footer>
+
+<!-- TOP LOADING BAR -->
+<div id="topLoadingBar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#1a56db,#60a5fa,#1a56db);z-index:99999;transition:width 0.3s ease;box-shadow:0 0 8px rgba(26,86,219,0.5);display:none;"></div>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"
+  style="position:fixed;bottom:100px;right:26px;z-index:499;width:44px;height:44px;border-radius:50%;background:var(--blue-700);color:white;border:none;cursor:pointer;font-size:20px;box-shadow:0 4px 16px rgba(26,86,219,0.4);opacity:0;transform:translateY(20px);transition:all 0.3s;display:flex;align-items:center;justify-content:center;">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookieBanner" style="position:fixed;bottom:0;left:0;right:0;z-index:9990;background:linear-gradient(135deg,#0d2b6b,#1a3d8f);color:white;padding:16px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 -4px 30px rgba(0,0,0,0.25);transform:translateY(100%);transition:transform 0.5s ease;">
+  <div style="flex:1;min-width:260px">
+    <span style="font-size:20px;margin-right:8px">🍪</span>
+    <span style="font-size:14px;line-height:1.6">We use cookies to enhance your experience and improve our services. By continuing to use Ambipath, you agree to our <a href="#" style="color:#60a5fa;text-decoration:underline" onclick="return false">Privacy Policy</a>.</span>
+  </div>
+  <div style="display:flex;gap:10px;flex-shrink:0">
+    <button onclick="acceptCookies()" style="padding:9px 22px;background:#f59e0b;color:#0d2b6b;border:none;border-radius:50px;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;">Accept All</button>
+    <button onclick="declineCookies()" style="padding:9px 18px;background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.25);border-radius:50px;font-weight:600;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">Decline</button>
+  </div>
+</div>
 
 <!-- WHATSAPP FLOAT -->
 <div class="wa-float" id="waFloat">
@@ -2979,7 +3205,31 @@ const STATES_DATA = {
   ]}
 };
 
-
+// Filter out government colleges dynamically so only private/deemed ones are displayed
+Object.keys(STATES_DATA).forEach(state => {
+  STATES_DATA[state].colleges = STATES_DATA[state].colleges.filter(c => {
+    const type = (c.type || '').toLowerCase();
+    const name = (c.name || '').toLowerCase();
+    const isGovt = type.includes('govt') || 
+                   type.includes('government') || 
+                   type.includes('iit') || 
+                   type.includes('nit') || 
+                   type.includes('iiit') || 
+                   type.includes('aiims') || 
+                   type.includes('central university') || 
+                   type.includes('state university') || 
+                   type.includes('state medical') || 
+                   type.includes('state technical') || 
+                   type.includes('autonomous engineering') || 
+                   name.includes('government') || 
+                   name.startsWith('iit ') || 
+                   name.startsWith('nit ') || 
+                   name.startsWith('iiit ') || 
+                   name.startsWith('aiims ') ||
+                   name.includes('indian institute');
+    return !isGovt;
+  });
+});
 
 // ============ APP STATE ============
 const API_BASE = (!window.location.hostname || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:5000/api' : `${window.location.origin}/api`;
@@ -3004,10 +3254,17 @@ function hasAlreadySubmitted(email, phone) {
   return ids.includes(email) || ids.includes(phone);
 }
 function showLeadPopup() {
+  // Guard: Do not show lead popup if Admin is logged in or if on admin panel
+  if (currentUser && currentUser.role === 'admin') return;
+  const activePage = document.querySelector('.page.active');
+  if (activePage && activePage.id === 'page-admin') return;
+
   const overlay = document.getElementById('leadOverlay');
+  if (!overlay) return;
   overlay.classList.add('show');
   // Restart timer bar
   const fill = document.getElementById('popupTimerFill');
+  if (!fill) return;
   fill.style.transition = 'none';
   fill.style.width = '100%';
   setTimeout(() => { fill.style.transition = 'width 30s linear'; fill.style.width = '0%'; }, 50);
@@ -3022,6 +3279,8 @@ function closeLeadPopup() {
 }
 function initPopup() {
   if (localStorage.getItem('ambipath_popup_done')) return;
+  // Guard: Do not initialize popup if URL is pointing to login/admin area
+  if (window.location.hash === '#login' || (currentUser && currentUser.role === 'admin')) return;
   // Show on first open after 2s
   setTimeout(showLeadPopup, 2000);
 }
@@ -3128,26 +3387,26 @@ const STATE_MONUMENTS = {
   'Karnataka':                  { img: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=85&fit=crop', monument: 'Mysore Palace, Karnataka' },
   'Tamil Nadu':                 { img: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=85&fit=crop', monument: 'Brihadeeswarar Temple, Thanjavur' },
   'West Bengal':                { img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=85&fit=crop', monument: 'Victoria Memorial, Kolkata' },
-  'Gujarat':                    { img: 'https://images.unsplash.com/photo-1609766857289-03888b1a5def?w=600&q=85&fit=crop', monument: 'Statue of Unity, Gujarat' },
-  'Punjab':                     { img: 'https://images.unsplash.com/photo-1514222709107-a180c68d72b4?w=600&q=85&fit=crop', monument: 'Golden Temple, Amritsar' },
-  'Bihar':                      { img: 'https://images.unsplash.com/photo-1545295534-b4a2a1c22e44?w=600&q=85&fit=crop', monument: 'Mahabodhi Temple, Bodh Gaya' },
-  'Madhya Pradesh':             { img: 'https://images.unsplash.com/photo-1594741158704-5a784b8e59fb?w=600&q=85&fit=crop', monument: 'Khajuraho Temples, MP' },
-  'Telangana':                  { img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=85&fit=crop', monument: 'Charminar, Hyderabad' },
-  'Haryana':                    { img: 'https://images.unsplash.com/photo-1585503418537-88331351ad99?w=600&q=85&fit=crop', monument: 'Brahma Sarovar, Kurukshetra' },
-  'Andhra Pradesh':             { img: 'https://images.unsplash.com/photo-1609757625022-7ff1d1adf313?w=600&q=85&fit=crop', monument: 'Sri Venkateswara Temple, Tirupati' },
+  'Gujarat':                    { img: 'https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=600&q=85&fit=crop', monument: 'Somnath Temple, Gujarat' },
+  'Punjab':                     { img: 'https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=600&q=85&fit=crop', monument: 'Golden Temple Campus, Punjab' },
+  'Bihar':                      { img: 'https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?w=600&q=85&fit=crop', monument: 'Mahabodhi Temple, Bodh Gaya' },
+  'Madhya Pradesh':             { img: 'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=600&q=85&fit=crop', monument: 'Khajuraho Temples, MP' },
+  'Telangana':                  { img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=85&fit=crop', monument: 'Charminar region, Hyderabad' },
+  'Haryana':                    { img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=85&fit=crop', monument: 'Kurukshetra, Haryana' },
+  'Andhra Pradesh':             { img: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=85&fit=crop', monument: 'Sri Venkateswara Temple, Tirupati' },
   'Kerala':                     { img: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=85&fit=crop', monument: 'Kerala Backwaters, Alleppey' },
-  'Uttarakhand':                { img: 'https://images.unsplash.com/photo-1531804055935-76f44d7c3621?w=600&q=85&fit=crop', monument: 'Kedarnath Temple, Uttarakhand' },
-  'Himachal Pradesh':           { img: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=85&fit=crop', monument: 'Shimla Hills & Ridge, HP' },
-  'Goa':                        { img: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=85&fit=crop', monument: 'Basilica of Bom Jesus, Goa' },
-  'Odisha (Orissa)':            { img: 'https://images.unsplash.com/photo-1600100397608-c01f714bc72b?w=600&q=85&fit=crop', monument: 'Konark Sun Temple, Odisha' },
-  'Jharkhand':                  { img: 'https://images.unsplash.com/photo-1534535009397-1fb0a46440f2?w=600&q=85&fit=crop', monument: 'Hundru Falls, Jharkhand' },
-  'Chhattisgarh':               { img: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&q=85&fit=crop', monument: 'Chitrakote Falls, CG' },
-  'Assam & Northeast':          { img: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=600&q=85&fit=crop', monument: 'Kamakhya Temple, Guwahati' },
-  'Manipur':                    { img: 'https://images.unsplash.com/photo-1601778213804-d74d6a9a4e33?w=600&q=85&fit=crop', monument: 'Loktak Lake, Manipur' },
-  'Tripura':                    { img: 'https://images.unsplash.com/photo-1586882829491-b81178aa622e?w=600&q=85&fit=crop', monument: 'Neermahal Palace, Tripura' },
+  'Uttarakhand':                { img: 'https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=600&q=85&fit=crop', monument: 'Kedarnath Temple, Uttarakhand' },
+  'Himachal Pradesh':           { img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=85&fit=crop', monument: 'Shimla Hills, HP' },
+  'Goa':                        { img: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=85&fit=crop', monument: 'Beaches of Goa' },
+  'Odisha (Orissa)':            { img: 'https://images.unsplash.com/photo-1600255821058-c4f89958d700?w=600&q=85&fit=crop', monument: 'Konark Sun Temple, Odisha' },
+  'Jharkhand':                  { img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=85&fit=crop', monument: 'Hundru Falls, Jharkhand' },
+  'Chhattisgarh':               { img: 'https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=600&q=85&fit=crop', monument: 'Chitrakote Falls, CG' },
+  'Assam & Northeast':          { img: 'https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=85&fit=crop', monument: 'Kaziranga, Assam' },
+  'Manipur':                    { img: 'https://images.unsplash.com/photo-1586500036706-41963de24d8b?w=600&q=85&fit=crop', monument: 'Loktak Lake, Manipur' },
+  'Tripura':                    { img: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=85&fit=crop', monument: 'Neermahal Palace, Tripura' },
   'Meghalaya':                  { img: 'https://images.unsplash.com/photo-1567748157439-651aca2ff064?w=600&q=85&fit=crop', monument: 'Living Root Bridges, Cherrapunji' },
   'Sikkim':                     { img: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=85&fit=crop', monument: 'Kanchenjunga View, Sikkim' },
-  'Nagaland':                   { img: 'https://images.unsplash.com/photo-1555993539-1732b0258235?w=600&q=85&fit=crop', monument: 'Hornbill Festival, Nagaland' },
+  'Nagaland':                   { img: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=600&q=85&fit=crop', monument: 'Hornbill Festival, Nagaland' },
   'J&K / Ladakh':               { img: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=85&fit=crop', monument: 'Dal Lake, Srinagar' },
 };
 
@@ -3613,6 +3872,7 @@ function renderStates() {
     const monument = mon.monument || state;
     const card = document.createElement('div');
     card.className = 'state-card';
+    card.setAttribute('data-state-name', state.toLowerCase());
     card.innerHTML = `
       <img class="state-card-img" src="${imgSrc}" alt="${monument}" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a3d8f,#1a56db)'">
       <div class="state-card-overlay"></div>
@@ -3625,7 +3885,55 @@ function renderStates() {
     grid.appendChild(card);
   });
 }
+
+function filterStatesGrid() {
+  const query = (document.getElementById('stateSearchInput').value || '').trim().toLowerCase();
+  document.querySelectorAll('.state-card').forEach(card => {
+    const stateName = card.getAttribute('data-state-name') || '';
+    if (stateName.includes(query)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
 let currentCollegeSelected = null;
+let currentCollegeCategoryFilter = 'All';
+
+function filterStateCollegesList() {
+  const query = (document.getElementById('collegeSearchInput').value || '').trim().toLowerCase();
+  document.querySelectorAll('.college-card').forEach(card => {
+    const name = (card.getAttribute('data-college-name') || '').toLowerCase();
+    const category = card.getAttribute('data-college-cat') || '';
+    
+    const matchesSearch = name.includes(query);
+    const matchesCategory = currentCollegeCategoryFilter === 'All' || category === currentCollegeCategoryFilter;
+    
+    if (matchesSearch && matchesCategory) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function filterCollegeCategory(cat, btn) {
+  currentCollegeCategoryFilter = cat;
+  
+  // Style tab buttons
+  document.querySelectorAll('#collegeCatTabs .btn').forEach(b => {
+    b.style.background = 'white';
+    b.style.color = 'var(--gray-700)';
+    b.style.border = '1px solid var(--gray-200)';
+  });
+  btn.style.background = 'var(--blue-700)';
+  btn.style.color = 'white';
+  btn.style.border = 'none';
+  
+  filterStateCollegesList();
+}
+
 function showStateColleges(state, data, clickedCard) {
   document.querySelectorAll('.state-card').forEach(c => c.classList.remove('active'));
   clickedCard.classList.add('active');
@@ -3634,7 +3942,22 @@ function showStateColleges(state, data, clickedCard) {
   const monImg = mon.img || COLLEGE_CAT_IMGS['default'];
   const monument = mon.monument || state;
 
-  // ✅ Show ALL colleges, not just private
+  // Reset category filters and input value
+  currentCollegeCategoryFilter = 'All';
+  const searchInput = document.getElementById('collegeSearchInput');
+  if (searchInput) searchInput.value = '';
+  document.querySelectorAll('#collegeCatTabs .btn').forEach((b, idx) => {
+    if (idx === 0) {
+      b.style.background = 'var(--blue-700)';
+      b.style.color = 'white';
+      b.style.border = 'none';
+    } else {
+      b.style.background = 'white';
+      b.style.color = 'var(--gray-700)';
+      b.style.border = '1px solid var(--gray-200)';
+    }
+  });
+
   const allColleges = data.colleges || [];
   currentCollegeSelected = allColleges[0] || null;
 
@@ -3662,6 +3985,9 @@ function showStateColleges(state, data, clickedCard) {
     allColleges.forEach(college => {
       const card = document.createElement('div');
       card.className = 'college-card';
+      card.setAttribute('data-college-name', college.name);
+      card.setAttribute('data-college-cat', college.category || 'Private');
+      
       const colImg = getCollegeImg(college);
       const courses = Array.isArray(college.courses) && college.courses.length
         ? college.courses : inferCoursesForCollege(college);
@@ -4018,6 +4344,13 @@ function renderCollegeDetailPage(college) {
   // Breadcrumb
   setEl('cdBreadName', (college.name || '').substring(0, 30) + (college.name && college.name.length > 30 ? '…' : ''));
 
+  // Dynamic Placement packages based on college type/brand
+  const isTier1 = (college.name || '').includes('BITS') || (college.name || '').includes('Symbiosis') || (college.name || '').includes('Manipal');
+  const highestPlac = isTier1 ? '38 - 45 LPA' : '16 - 28 LPA';
+  const avgPlac = isTier1 ? '8.5 - 12.5 LPA' : '4.5 - 6.2 LPA';
+  setEl('cdPlacHighest', highestPlac);
+  setEl('cdPlacAvg', avgPlac);
+
   // Overview
   setEl('cdOverviewText', college.info || 'Complete college profile. Explore admission requirements, fees and course-wise details.');
   setEl('cdInfoType', college.type || '—');
@@ -4083,6 +4416,7 @@ function renderCourseTabs(courses, college) {
 
   if (courses.length > 0) renderCoursePanel(courses[0], college);
 }
+
 
 function renderCoursePanel(courseName, college) {
   const panel = document.getElementById('cdCoursePanel');
@@ -4682,6 +5016,997 @@ async function changePassword() {
 }
 
 
+</script>
+
+<!-- =================== FORGOT PASSWORD MODAL =================== -->
+<div id="forgotPasswordOverlay" style="display:none;position:fixed;inset:0;background:rgba(10,20,60,0.7);z-index:9998;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)" onclick="if(event.target===this)closeForgotPassword()">
+  <div style="background:white;border-radius:20px;width:100%;max-width:440px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,0.3)">
+    <!-- Step 1: Enter Email -->
+    <div id="fpStep1">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--blue-700),var(--blue-900));border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:26px">🔐</div>
+        <h3 style="margin-top:14px;font-size:22px;color:var(--blue-900)">Forgot Password?</h3>
+        <p style="color:var(--gray-500);font-size:13px;margin-top:4px">Enter your registered email. We'll send a 6-digit OTP.</p>
+      </div>
+      <div id="fp1Alert" style="display:none;margin-bottom:14px"></div>
+      <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" id="fpEmail" placeholder="your@email.com"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px" onclick="sendOTP()" id="sendOTPBtn">Send OTP</button>
+      <button style="width:100%;margin-top:10px;background:none;border:none;color:var(--gray-500);font-size:13px;cursor:pointer;padding:8px" onclick="closeForgotPassword()">Cancel</button>
+    </div>
+    <!-- Step 2: Verify OTP -->
+    <div id="fpStep2" style="display:none">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:40px">📩</div>
+        <h3 style="margin-top:10px;font-size:22px;color:var(--blue-900)">Check Your Email</h3>
+        <p style="color:var(--gray-500);font-size:13px;margin-top:4px">We've sent a 6-digit OTP to <strong id="fpEmailDisplay"></strong></p>
+      </div>
+      <div id="fp2Alert" style="display:none;margin-bottom:14px"></div>
+      <div class="form-group"><label class="form-label">Enter 6-Digit OTP</label><input type="text" class="form-input" id="fpOTP" placeholder="123456" maxlength="6" style="letter-spacing:8px;font-size:20px;text-align:center"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px" onclick="verifyOTP()" id="verifyOTPBtn">Verify OTP</button>
+      <button style="width:100%;margin-top:10px;background:none;border:none;color:var(--blue-600);font-size:13px;cursor:pointer;padding:8px" onclick="sendOTP()">Resend OTP</button>
+    </div>
+    <!-- Step 3: New Password -->
+    <div id="fpStep3" style="display:none">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:40px">✅</div>
+        <h3 style="margin-top:10px;font-size:22px;color:var(--blue-900)">Set New Password</h3>
+        <p style="color:var(--gray-500);font-size:13px;margin-top:4px">OTP verified! Create your new password.</p>
+      </div>
+      <div id="fp3Alert" style="display:none;margin-bottom:14px"></div>
+      <div class="form-group"><label class="form-label">New Password (min 6 chars)</label><input type="password" class="form-input" id="fpNewPwd" placeholder="New password"></div>
+      <div class="form-group"><label class="form-label">Confirm Password</label><input type="password" class="form-input" id="fpConfirmPwd" placeholder="Confirm password"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px" onclick="resetPassword()" id="resetPwdBtn">Reset Password</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== SLOT BOOKING PAGE =================== -->
+<div id="page-booking" class="page">
+  <div class="page-hero" style="margin-top:68px">
+    <div class="container">
+      <h1>📅 Book a Counseling Session</h1>
+      <p>Choose your preferred date and time. Our expert counselors are ready to guide you.</p>
+    </div>
+  </div>
+  <div style="padding:60px 0;background:var(--gray-50)">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start" class="booking-grid">
+        <!-- Left: Date & Slot Picker -->
+        <div style="background:white;border-radius:20px;padding:32px;box-shadow:var(--shadow-md);border:1px solid var(--gray-200)">
+          <h3 style="font-size:20px;font-weight:700;color:var(--blue-900);margin-bottom:20px">📆 Select Date</h3>
+          <div id="datePickerGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px"></div>
+          <h3 style="font-size:20px;font-weight:700;color:var(--blue-900);margin-bottom:16px">⏰ Available Slots</h3>
+          <div id="slotsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--gray-400)">Select a date to see available slots</div>
+          </div>
+        </div>
+        <!-- Right: Booking Form -->
+        <div style="background:white;border-radius:20px;padding:32px;box-shadow:var(--shadow-md);border:1px solid var(--gray-200)">
+          <h3 style="font-size:20px;font-weight:700;color:var(--blue-900);margin-bottom:20px">📝 Your Details</h3>
+          <div id="bookingAlert" style="display:none;margin-bottom:16px"></div>
+          <div style="background:var(--blue-50);border-radius:12px;padding:14px;margin-bottom:20px;display:none" id="bookingSelection">
+            <div style="font-size:13px;color:var(--blue-800)">📅 <strong id="selectedDateDisplay">-</strong> &nbsp;|&nbsp; ⏰ <strong id="selectedSlotDisplay">-</strong></div>
+          </div>
+          <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" id="bkName" placeholder="Your full name"></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="bkEmail" placeholder="your@email.com"></div>
+            <div class="form-group"><label class="form-label">Phone *</label><input type="tel" class="form-input" id="bkPhone" placeholder="10-digit" maxlength="10"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Topic / Course *</label>
+            <select class="form-select" id="bkCourse">
+              <option value="">Select purpose</option>
+              <option>10th Admission Guidance</option><option>12th Admission Guidance</option>
+              <option>Engineering (B.Tech)</option><option>Medical (MBBS/BDS)</option>
+              <option>Commerce / CA / CS</option><option>Arts & Humanities</option>
+              <option>MBA / Management</option><option>Study Abroad</option>
+              <option>Career Aptitude Test</option><option>General Counseling</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Message (optional)</label><textarea class="form-textarea" id="bkMessage" placeholder="Any specific questions or concerns..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="submitBooking()" id="bookingBtn">🗓️ Confirm Booking</button>
+          <p style="text-align:center;font-size:12px;color:var(--gray-400);margin-top:12px">You'll receive a confirmation email immediately.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== BLOG PAGE =================== -->
+<div id="page-blog" class="page">
+  <div class="page-hero" style="margin-top:68px">
+    <div class="container">
+      <h1>📚 Career Guidance Blog</h1>
+      <p>Expert articles on admissions, career paths, and education trends.</p>
+    </div>
+  </div>
+  <div style="padding:60px 0">
+    <div class="container">
+      <!-- Category Filters -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:36px" id="blogCategoryFilters">
+        <button class="course-tab active" onclick="loadBlog('All',this)">All</button>
+        <button class="course-tab" onclick="loadBlog('Career Guidance',this)">Career Guidance</button>
+        <button class="course-tab" onclick="loadBlog('Admissions',this)">Admissions</button>
+        <button class="course-tab" onclick="loadBlog('Courses',this)">Courses</button>
+        <button class="course-tab" onclick="loadBlog('Study Abroad',this)">Study Abroad</button>
+        <button class="course-tab" onclick="loadBlog('Tips & Tricks',this)">Tips & Tricks</button>
+      </div>
+      <div id="blogGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px">
+        <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gray-400)">
+          <div style="font-size:48px;margin-bottom:12px">📝</div>
+          <div style="font-size:16px">Loading articles...</div>
+        </div>
+      </div>
+      <!-- Single Article View -->
+      <div id="blogArticleView" style="display:none;max-width:760px;margin:0 auto">
+        <button onclick="closeBlogArticle()" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--blue-700);font-weight:600;cursor:pointer;margin-bottom:20px;font-size:14px">← Back to Articles</button>
+        <div id="blogArticleContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== ADMIN NEW TABS =================== -->
+<!-- Appointments Tab -->
+<script>
+// Inject new admin tabs HTML after DOM loads
+document.addEventListener('DOMContentLoaded', () => {
+  const adminMain = document.querySelector('.admin-main');
+  if (!adminMain) return;
+
+  // Appointments Tab
+  adminMain.insertAdjacentHTML('beforeend', `
+  <div id="admin-tab-appointments" style="display:none">
+    <div class="admin-header"><h1>📅 Appointments</h1><p>Manage counseling session bookings.</p></div>
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div class="filter-row">
+          <select class="filter-select" id="apptStatusFilter" onchange="loadAppointments()">
+            <option value="All">All Status</option>
+            <option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto"><table class="admin-table">
+        <thead><tr><th>Student</th><th>Phone</th><th>Date</th><th>Time Slot</th><th>Topic</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="appointmentsTable"><tr><td colspan="7" class="empty-state"><div class="empty-state-text">Loading...</div></td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- Blog Tab -->
+  <div id="admin-tab-blog" style="display:none">
+    <div class="admin-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div><h1>📝 Blog / Articles</h1><p>Create and manage career guidance articles.</p></div>
+      <button class="btn btn-primary" style="padding:10px 20px;font-size:13px" onclick="showBlogEditor()">+ New Article</button>
+    </div>
+    <!-- Blog List -->
+    <div id="blogListView">
+      <div class="admin-card">
+        <div style="overflow-x:auto"><table class="admin-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Views</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="adminBlogTable"><tr><td colspan="6" class="empty-state"><div class="empty-state-text">Loading...</div></td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+    <!-- Blog Editor -->
+    <div id="blogEditorView" style="display:none">
+      <div class="admin-card" style="padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h3 style="font-size:18px;font-weight:700" id="blogEditorTitle">New Article</h3>
+          <button onclick="closeBlogEditor()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--gray-500)">✕</button>
+        </div>
+        <input type="hidden" id="blogEditId">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Title *</label><input type="text" class="form-input" id="blogTitle" placeholder="Article title"></div>
+          <div class="form-group"><label class="form-label">Category</label>
+            <select class="form-select" id="blogCategory">
+              <option>Career Guidance</option><option>Admissions</option><option>Courses</option><option>Study Abroad</option><option>Tips & Tricks</option><option>News</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Excerpt * (max 300 chars)</label><textarea class="form-textarea" id="blogExcerpt" placeholder="Brief description shown on listing page..." rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label">Content * (HTML supported)</label><textarea class="form-textarea" id="blogContent" placeholder="Full article content..." style="min-height:200px"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Author</label><input type="text" class="form-input" id="blogAuthor" value="Ambipath Team"></div>
+          <div class="form-group"><label class="form-label">Tags (comma separated)</label><input type="text" class="form-input" id="blogTags" placeholder="career, engineering, tips"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Cover Image URL</label><input type="url" class="form-input" id="blogCoverImage" placeholder="https://..."></div>
+        <div id="blogEditorAlert" style="display:none;margin-bottom:14px"></div>
+        <div style="display:flex;gap:12px">
+          <button class="btn btn-primary" onclick="saveBlogPost(false)" id="saveDraftBtn">💾 Save Draft</button>
+          <button class="btn btn-gold" onclick="saveBlogPost(true)" id="publishBtn">🚀 Publish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials Tab -->
+  <div id="admin-tab-testimonials" style="display:none">
+    <div class="admin-header"><h1>⭐ Testimonials</h1><p>Approve or reject student reviews.</p></div>
+    <div class="admin-card">
+      <div style="overflow-x:auto"><table class="admin-table">
+        <thead><tr><th>Student</th><th>Course</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="testimonialsAdminTable"><tr><td colspan="6" class="empty-state"><div class="empty-state-text">Loading...</div></td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- Analytics Tab -->
+  <div id="admin-tab-analytics" style="display:none">
+    <div class="admin-header"><h1>📊 Analytics</h1><p>Lead trends, conversion funnel, course breakdown.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px" id="analyticsStatsRow"></div>
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px">
+      <div class="admin-card" style="padding:20px">
+        <div class="admin-card-title" style="margin-bottom:16px">📈 Lead Trend (Last 30 Days)</div>
+        <canvas id="leadTrendChart" height="80"></canvas>
+      </div>
+      <div class="admin-card" style="padding:20px">
+        <div class="admin-card-title" style="margin-bottom:16px">🎯 Conversion Funnel</div>
+        <div id="funnelDisplay" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="admin-card" style="padding:20px">
+        <div class="admin-card-title" style="margin-bottom:16px">📚 Course-wise Leads</div>
+        <canvas id="courseChart" height="120"></canvas>
+      </div>
+      <div class="admin-card" style="padding:20px">
+        <div class="admin-card-title" style="margin-bottom:16px">📅 Appointments by Status</div>
+        <canvas id="apptChart" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+  `);
+
+  injectNewCSS();
+  setupNavBookingBlogLinks();
+});
+
+function injectNewCSS() {
+  const style = document.createElement('style');
+  style.textContent = `
+    .google-auth-btn {
+      width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px; border:1.5px solid var(--gray-200); border-radius:10px;
+      background:white; font-size:14px; font-weight:600; cursor:pointer;
+      font-family:'DM Sans',sans-serif; color:var(--gray-700);
+      transition:all 0.2s; box-shadow:0 1px 4px rgba(0,0,0,0.08);
+    }
+    .google-auth-btn:hover { border-color:var(--blue-400); box-shadow:0 4px 12px rgba(26,86,219,0.15); transform:translateY(-1px); }
+    .wa-float {
+      position:fixed; bottom:24px; right:24px; z-index:9997;
+      width:56px; height:56px; border-radius:50%; background:#25D366;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 20px rgba(37,211,102,0.45); cursor:pointer;
+      text-decoration:none; transition:all 0.3s; animation:waPulse 2s infinite;
+    }
+    .wa-float:hover { transform:scale(1.1); box-shadow:0 8px 30px rgba(37,211,102,0.6); }
+    @keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45);} 50%{box-shadow:0 4px 30px rgba(37,211,102,0.7);} }
+    .wa-float svg { width:30px; height:30px; fill:white; }
+    .date-slot-btn {
+      padding:10px 8px; border:1.5px solid var(--gray-200); border-radius:10px;
+      background:white; cursor:pointer; font-size:12px; font-weight:600;
+      text-align:center; transition:all 0.2s; font-family:'DM Sans',sans-serif;
+      color:var(--gray-700);
+    }
+    .date-slot-btn:hover { border-color:var(--blue-400); background:var(--blue-50); }
+    .date-slot-btn.active { border-color:var(--blue-700); background:var(--blue-700); color:white; }
+    .time-slot-btn {
+      padding:11px 8px; border:1.5px solid var(--gray-200); border-radius:10px;
+      background:white; cursor:pointer; font-size:12px; font-weight:600;
+      text-align:center; transition:all 0.2s; font-family:'DM Sans',sans-serif; color:var(--gray-700);
+    }
+    .time-slot-btn:hover { border-color:var(--blue-400); }
+    .time-slot-btn.active { border-color:var(--blue-700); background:var(--blue-700); color:white; }
+    .time-slot-btn.booked { background:var(--gray-100); color:var(--gray-400); cursor:not-allowed; border-color:var(--gray-200); text-decoration:line-through; }
+    .blog-card {
+      background:white; border-radius:16px; overflow:hidden;
+      border:1px solid var(--gray-200); transition:all 0.3s; cursor:pointer;
+    }
+    .blog-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); border-color:var(--blue-200); }
+    .blog-card-img { width:100%; height:180px; object-fit:cover; background:linear-gradient(135deg,var(--blue-100),var(--blue-50)); display:block; }
+    .blog-card-body { padding:20px; }
+    .blog-card-cat { display:inline-block; background:var(--blue-100); color:var(--blue-700); font-size:11px; font-weight:700; padding:3px 10px; border-radius:50px; margin-bottom:10px; }
+    .blog-card-title { font-size:16px; font-weight:700; color:var(--gray-900); margin-bottom:8px; line-height:1.4; }
+    .blog-card-excerpt { font-size:13px; color:var(--gray-500); line-height:1.6; }
+    .blog-card-meta { display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:12px; color:var(--gray-400); }
+    .booking-grid { grid-template-columns:1fr 1fr; }
+    @media(max-width:768px) { .booking-grid { grid-template-columns:1fr !important; } }
+    .appt-status-confirmed { background:#d1fae5;color:#065f46; padding:3px 10px; border-radius:50px; font-size:11px; font-weight:600; }
+    .appt-status-pending { background:#fef3c7;color:#92400e; padding:3px 10px; border-radius:50px; font-size:11px; font-weight:600; }
+    .appt-status-cancelled { background:#fee2e2;color:#991b1b; padding:3px 10px; border-radius:50px; font-size:11px; font-weight:600; }
+    .appt-status-completed { background:#e0e7ff;color:#3730a3; padding:3px 10px; border-radius:50px; font-size:11px; font-weight:600; }
+  `;
+  document.head.appendChild(style);
+}
+
+function setupNavBookingBlogLinks() {
+  // Add Book Session and Blog to nav if not present
+  const navLinks = document.querySelector('.nav-links');
+  if (navLinks && !document.querySelector('[data-nav-booking]')) {
+    navLinks.insertAdjacentHTML('beforeend', `
+      <button class="nav-link" onclick="showPage('booking')" data-nav-booking="1">Book Session</button>
+      <button class="nav-link" onclick="showPage('blog')" data-nav-blog="1">Blog</button>
+    `);
+  }
+}
+</script>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/917408285931?text=Hi%20Ambipath!%20I%20need%20career%20counseling%20guidance." target="_blank" class="wa-float" title="Chat on WhatsApp" id="waFloat">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- Google Sign-In Script -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<!-- Chart.js for Analytics -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script>
+// =================== FORGOT PASSWORD ===================
+let fpResetToken = null;
+
+function showForgotPassword() {
+  const overlay = document.getElementById('forgotPasswordOverlay');
+  overlay.style.display = 'flex';
+  fpStep(1);
+}
+function closeForgotPassword() {
+  document.getElementById('forgotPasswordOverlay').style.display = 'none';
+  fpResetToken = null;
+}
+function fpStep(n) {
+  [1,2,3].forEach(i => { const el = document.getElementById(`fpStep${i}`); if(el) el.style.display = i===n ? 'block' : 'none'; });
+}
+function fpAlert(step, type, msg) {
+  const el = document.getElementById(`fp${step}Alert`);
+  el.style.display = 'flex';
+  el.className = `alert alert-${type}`;
+  el.innerHTML = msg;
+}
+
+async function sendOTP() {
+  const email = document.getElementById('fpEmail').value.trim();
+  if (!email) { fpAlert(1,'error','Please enter your email.'); return; }
+  const btn = document.getElementById('sendOTPBtn');
+  btn.innerHTML = '<div class="loading-spinner"></div> Sending...'; btn.disabled = true;
+  const { ok, data } = await apiCall('/auth/forgot-password', 'POST', { email });
+  btn.innerHTML = 'Send OTP'; btn.disabled = false;
+  if (ok) {
+    document.getElementById('fpEmailDisplay').textContent = email;
+    fpStep(2);
+  } else {
+    fpAlert(1,'error', data.message || 'Failed to send OTP.');
+  }
+}
+
+async function verifyOTP() {
+  const email = document.getElementById('fpEmail').value.trim();
+  const otp = document.getElementById('fpOTP').value.trim();
+  if (otp.length !== 6) { fpAlert(2,'error','Enter a 6-digit OTP.'); return; }
+  const btn = document.getElementById('verifyOTPBtn');
+  btn.innerHTML = '<div class="loading-spinner"></div> Verifying...'; btn.disabled = true;
+  const { ok, data } = await apiCall('/auth/verify-otp', 'POST', { email, otp });
+  btn.innerHTML = 'Verify OTP'; btn.disabled = false;
+  if (ok) {
+    fpResetToken = data.resetToken;
+    fpStep(3);
+  } else {
+    fpAlert(2,'error', data.message || 'Invalid OTP.');
+  }
+}
+
+async function resetPassword() {
+  const newPassword = document.getElementById('fpNewPwd').value;
+  const confirm = document.getElementById('fpConfirmPwd').value;
+  if (newPassword.length < 6) { fpAlert(3,'error','Password must be at least 6 characters.'); return; }
+  if (newPassword !== confirm) { fpAlert(3,'error','Passwords do not match.'); return; }
+  const btn = document.getElementById('resetPwdBtn');
+  btn.innerHTML = '<div class="loading-spinner"></div> Resetting...'; btn.disabled = true;
+  const { ok, data } = await apiCall('/auth/reset-password', 'POST', { resetToken: fpResetToken, newPassword });
+  btn.innerHTML = 'Reset Password'; btn.disabled = false;
+  if (ok) {
+    fpAlert(3,'success','✅ Password reset successfully! You can now login.');
+    setTimeout(() => { closeForgotPassword(); showPage('login'); }, 2000);
+  } else {
+    fpAlert(3,'error', data.message || 'Failed to reset password.');
+  }
+}
+
+// =================== GOOGLE LOGIN ===================
+const GOOGLE_CLIENT_ID = window.GOOGLE_CLIENT_ID || '';
+
+function signInWithGoogle() {
+  if (!GOOGLE_CLIENT_ID) {
+    alert('Google Login is not configured yet. Please ask admin to set GOOGLE_CLIENT_ID.');
+    return;
+  }
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleGoogleCredential
+  });
+  google.accounts.id.prompt();
+}
+
+async function handleGoogleCredential(response) {
+  const { ok, data } = await apiCall('/auth/google', 'POST', { idToken: response.credential });
+  if (ok) {
+    authToken = data.token;
+    currentUser = data.user;
+    localStorage.setItem('ambipath_token', data.token);
+    localStorage.setItem('ambipath_user', JSON.stringify(data.user));
+    updateNavForAuth();
+    if (data.isNewUser) {
+      showPage('profile');
+      setTimeout(() => alert('Welcome! Please complete your profile by adding your phone number.'), 500);
+    } else {
+      showPage('profile');
+    }
+  } else {
+    alert('Google login failed: ' + (data.message || 'Unknown error'));
+  }
+}
+
+// =================== SLOT BOOKING ===================
+let selectedDate = null;
+let selectedSlot = null;
+
+function initBookingPage() {
+  const grid = document.getElementById('datePickerGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  for (let i = 0; i < 14; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() + i + 1);
+    if (d.getDay() === 0) continue; // Skip Sundays
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth()+1).padStart(2,'0');
+    const dd = String(d.getDate()).padStart(2,'0');
+    const dateStr = `${yyyy}-${mm}-${dd}`;
+    const btn = document.createElement('button');
+    btn.className = 'date-slot-btn';
+    btn.innerHTML = `<div style="font-size:10px;color:inherit;opacity:0.7">${days[d.getDay()]}</div><div style="font-size:16px;font-weight:700">${d.getDate()}</div><div style="font-size:10px;opacity:0.7">${months[d.getMonth()]}</div>`;
+    btn.onclick = () => selectDate(dateStr, btn);
+    grid.appendChild(btn);
+  }
+  // Pre-fill from logged-in user
+  if (currentUser) {
+    if (document.getElementById('bkName')) document.getElementById('bkName').value = currentUser.name || '';
+    if (document.getElementById('bkEmail')) document.getElementById('bkEmail').value = currentUser.email || '';
+    if (document.getElementById('bkPhone')) document.getElementById('bkPhone').value = currentUser.phone || '';
+  }
+}
+
+async function selectDate(dateStr, btn) {
+  document.querySelectorAll('.date-slot-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedDate = dateStr;
+  selectedSlot = null;
+  document.getElementById('slotsGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:16px;color:var(--gray-400)">Loading slots...</div>';
+  document.getElementById('bookingSelection').style.display = 'none';
+
+  const { ok, data } = await apiCall(`/appointments/slots?date=${dateStr}`);
+  const slotsGrid = document.getElementById('slotsGrid');
+  slotsGrid.innerHTML = '';
+  const allSlots = ['10:00 AM - 11:00 AM','11:00 AM - 12:00 PM','12:00 PM - 01:00 PM','02:00 PM - 03:00 PM','03:00 PM - 04:00 PM','04:00 PM - 05:00 PM','05:00 PM - 06:00 PM'];
+  const booked = ok ? (data.bookedSlots || []) : [];
+  allSlots.forEach(slot => {
+    const isBooked = booked.includes(slot);
+    const b = document.createElement('button');
+    b.className = 'time-slot-btn' + (isBooked ? ' booked' : '');
+    b.textContent = slot;
+    b.disabled = isBooked;
+    if (!isBooked) b.onclick = () => selectSlot(slot, b);
+    slotsGrid.appendChild(b);
+  });
+}
+
+function selectSlot(slot, btn) {
+  document.querySelectorAll('.time-slot-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedSlot = slot;
+  const sel = document.getElementById('bookingSelection');
+  sel.style.display = 'block';
+  document.getElementById('selectedDateDisplay').textContent = selectedDate;
+  document.getElementById('selectedSlotDisplay').textContent = slot;
+}
+
+async function submitBooking() {
+  const name = document.getElementById('bkName')?.value.trim();
+  const email = document.getElementById('bkEmail')?.value.trim();
+  const phone = document.getElementById('bkPhone')?.value.trim();
+  const course = document.getElementById('bkCourse')?.value;
+  const message = document.getElementById('bkMessage')?.value.trim();
+
+  if (!selectedDate || !selectedSlot) {
+    showBookingAlert('error','Please select a date and time slot first.'); return;
+  }
+  if (!name || !email || !phone || !course) {
+    showBookingAlert('error','Please fill all required fields.'); return;
+  }
+  const btn = document.getElementById('bookingBtn');
+  btn.innerHTML = '<div class="loading-spinner"></div> Booking...'; btn.disabled = true;
+
+  const { ok, data } = await apiCall('/appointments', 'POST', {
+    studentName: name, studentEmail: email, studentPhone: phone,
+    date: selectedDate, timeSlot: selectedSlot, course, message
+  });
+  btn.innerHTML = '🗓️ Confirm Booking'; btn.disabled = false;
+  if (ok) {
+    showBookingAlert('success','✅ ' + data.message);
+    selectedDate = null; selectedSlot = null;
+    document.getElementById('bookingSelection').style.display = 'none';
+    document.querySelectorAll('.date-slot-btn,.time-slot-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('bkMessage').value = '';
+  } else {
+    showBookingAlert('error', data.message || 'Booking failed. Please try again.');
+  }
+}
+
+function showBookingAlert(type, msg) {
+  const el = document.getElementById('bookingAlert');
+  el.style.display = 'flex'; el.className = `alert alert-${type}`; el.innerHTML = msg;
+}
+
+// =================== BLOG ===================
+let currentBlogCategory = 'All';
+
+async function loadBlog(category, tabBtn) {
+  currentBlogCategory = category || 'All';
+  document.querySelectorAll('#blogCategoryFilters .course-tab').forEach(b => b.classList.remove('active'));
+  if (tabBtn) tabBtn.classList.add('active');
+
+  document.getElementById('blogGrid').style.display = 'grid';
+  document.getElementById('blogArticleView').style.display = 'none';
+  document.getElementById('blogGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gray-400)">Loading...</div>';
+
+  const url = category && category !== 'All' ? `/blog?category=${encodeURIComponent(category)}` : '/blog';
+  const { ok, data } = await apiCall(url);
+
+  const grid = document.getElementById('blogGrid');
+  if (!ok || !data.posts || data.posts.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gray-400)">
+      <div style="font-size:48px;margin-bottom:12px">📭</div>
+      <div style="font-size:16px">No articles found. Check back soon!</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = data.posts.map(post => `
+    <div class="blog-card" onclick="openBlogArticle('${post.slug}')">
+      ${post.coverImage ? `<img src="${post.coverImage}" class="blog-card-img" alt="${post.title}" onerror="this.style.background='linear-gradient(135deg,#dbeafe,#eff6ff)';this.removeAttribute('src')">` :
+        `<div class="blog-card-img" style="display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#dbeafe,#eff6ff)">📝</div>`}
+      <div class="blog-card-body">
+        <span class="blog-card-cat">${post.category}</span>
+        <div class="blog-card-title">${post.title}</div>
+        <div class="blog-card-excerpt">${post.excerpt}</div>
+        <div class="blog-card-meta">
+          <span>✍️ ${post.author}</span>
+          <span>👁️ ${post.views || 0} views</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function openBlogArticle(slug) {
+  document.getElementById('blogGrid').style.display = 'none';
+  document.getElementById('blogArticleView').style.display = 'block';
+  document.getElementById('blogArticleContent').innerHTML = '<div style="text-align:center;padding:40px;color:var(--gray-400)">Loading article...</div>';
+
+  const { ok, data } = await apiCall(`/blog/${slug}`);
+  if (!ok) {
+    document.getElementById('blogArticleContent').innerHTML = '<div style="text-align:center;padding:40px;color:var(--error)">Article not found.</div>';
+    return;
+  }
+  const post = data.post;
+  const date = post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}) : '';
+  document.getElementById('blogArticleContent').innerHTML = `
+    ${post.coverImage ? `<img src="${post.coverImage}" style="width:100%;border-radius:16px;height:300px;object-fit:cover;margin-bottom:24px" alt="${post.title}">` : ''}
+    <span style="display:inline-block;background:var(--blue-100);color:var(--blue-700);font-size:12px;font-weight:700;padding:4px 12px;border-radius:50px;margin-bottom:12px">${post.category}</span>
+    <h1 style="font-size:clamp(22px,3.5vw,36px);font-weight:700;color:var(--gray-900);line-height:1.3;margin-bottom:12px">${post.title}</h1>
+    <div style="display:flex;gap:16px;font-size:13px;color:var(--gray-400);margin-bottom:24px;flex-wrap:wrap">
+      <span>✍️ ${post.author}</span>
+      ${date ? `<span>📅 ${date}</span>` : ''}
+      <span>👁️ ${post.views} views</span>
+    </div>
+    <div style="font-size:15px;line-height:1.8;color:var(--gray-700)">${post.content}</div>
+    ${post.tags && post.tags.length ? `<div style="margin-top:24px;display:flex;gap:8px;flex-wrap:wrap">${post.tags.map(t=>`<span style="background:var(--gray-100);color:var(--gray-600);font-size:12px;padding:4px 12px;border-radius:50px">#${t}</span>`).join('')}</div>` : ''}
+  `;
+}
+
+function closeBlogArticle() {
+  document.getElementById('blogGrid').style.display = 'grid';
+  document.getElementById('blogArticleView').style.display = 'none';
+}
+
+// =================== ADMIN — APPOINTMENTS ===================
+async function loadAppointments() {
+  const status = document.getElementById('apptStatusFilter')?.value || 'All';
+  const url = status === 'All' ? '/admin/appointments' : `/admin/appointments?status=${status}`;
+  const { ok, data } = await apiCall(url);
+  const tbody = document.getElementById('appointmentsTable');
+  if (!ok || !data.appointments.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><div class="empty-state-text">No appointments found.</div></td></tr>'; return;
+  }
+  const statusClass = { Pending:'appt-status-pending', Confirmed:'appt-status-confirmed', Completed:'appt-status-completed', Cancelled:'appt-status-cancelled' };
+  tbody.innerHTML = data.appointments.map(a => `
+    <tr>
+      <td><strong>${a.studentName}</strong><div style="font-size:11px;color:var(--gray-500)">${a.studentEmail}</div></td>
+      <td>${a.studentPhone}</td>
+      <td>${a.date}</td>
+      <td>${a.timeSlot}</td>
+      <td>${a.course}</td>
+      <td><span class="${statusClass[a.status]||'appt-status-pending'}">${a.status}</span></td>
+      <td>
+        <select onchange="updateAppointment('${a._id}',this.value)" style="padding:5px 8px;border:1px solid var(--gray-200);border-radius:6px;font-size:12px;cursor:pointer">
+          <option value="">Change...</option>
+          <option value="Confirmed">✅ Confirm</option>
+          <option value="Completed">✔️ Complete</option>
+          <option value="Cancelled">❌ Cancel</option>
+        </select>
+      </td>
+    </tr>
+  `).join('');
+
+  // Update badge
+  const pending = data.appointments.filter(a => a.status === 'Pending').length;
+  const badge = document.getElementById('apptBadge');
+  if (badge) { badge.textContent = pending; badge.style.display = pending > 0 ? 'inline' : 'none'; }
+}
+
+async function updateAppointment(id, status) {
+  if (!status) return;
+  const { ok } = await apiCall(`/admin/appointments/${id}`, 'PATCH', { status });
+  if (ok) loadAppointments();
+  else alert('Failed to update appointment.');
+}
+
+// =================== ADMIN — BLOG ===================
+async function loadAdminBlog() {
+  const { ok, data } = await apiCall('/admin/blog');
+  const tbody = document.getElementById('adminBlogTable');
+  if (!ok || !data.posts.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><div class="empty-state-text">No articles yet. Create your first article!</div></td></tr>'; return;
+  }
+  tbody.innerHTML = data.posts.map(p => `
+    <tr>
+      <td><strong>${p.title}</strong></td>
+      <td><span style="background:var(--blue-100);color:var(--blue-700);font-size:11px;font-weight:600;padding:2px 8px;border-radius:50px">${p.category}</span></td>
+      <td><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:50px;${p.isPublished?'background:#d1fae5;color:#065f46':'background:#fef3c7;color:#92400e'}">${p.isPublished?'Published':'Draft'}</span></td>
+      <td>${p.views||0}</td>
+      <td>${new Date(p.createdAt).toLocaleDateString('en-IN')}</td>
+      <td style="display:flex;gap:6px">
+        <button onclick="editBlogPost('${p._id}')" style="padding:5px 10px;background:var(--blue-700);color:white;border:none;border-radius:6px;font-size:12px;cursor:pointer">Edit</button>
+        <button onclick="deleteBlogPost('${p._id}')" style="padding:5px 10px;background:#fee2e2;color:#991b1b;border:none;border-radius:6px;font-size:12px;cursor:pointer">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function showBlogEditor(post) {
+  document.getElementById('blogListView').style.display = 'none';
+  document.getElementById('blogEditorView').style.display = 'block';
+  if (!post) {
+    document.getElementById('blogEditorTitle').textContent = 'New Article';
+    document.getElementById('blogEditId').value = '';
+    ['blogTitle','blogExcerpt','blogContent','blogTags','blogCoverImage'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('blogAuthor').value = 'Ambipath Team';
+  }
+}
+
+function closeBlogEditor() {
+  document.getElementById('blogListView').style.display = 'block';
+  document.getElementById('blogEditorView').style.display = 'none';
+  document.getElementById('blogEditorAlert').style.display = 'none';
+}
+
+async function editBlogPost(id) {
+  const { ok, data } = await apiCall(`/admin/blog/${id}`);
+  if (!ok) { alert('Failed to load article.'); return; }
+  const p = data.post;
+  showBlogEditor(p);
+  document.getElementById('blogEditorTitle').textContent = 'Edit Article';
+  document.getElementById('blogEditId').value = p._id;
+  document.getElementById('blogTitle').value = p.title;
+  document.getElementById('blogExcerpt').value = p.excerpt;
+  document.getElementById('blogContent').value = p.content;
+  document.getElementById('blogCategory').value = p.category;
+  document.getElementById('blogAuthor').value = p.author;
+  document.getElementById('blogTags').value = (p.tags||[]).join(', ');
+  document.getElementById('blogCoverImage').value = p.coverImage || '';
+}
+
+async function saveBlogPost(isPublished) {
+  const id = document.getElementById('blogEditId').value;
+  const body = {
+    title: document.getElementById('blogTitle').value.trim(),
+    excerpt: document.getElementById('blogExcerpt').value.trim(),
+    content: document.getElementById('blogContent').value.trim(),
+    category: document.getElementById('blogCategory').value,
+    author: document.getElementById('blogAuthor').value.trim(),
+    tags: document.getElementById('blogTags').value,
+    coverImage: document.getElementById('blogCoverImage').value.trim(),
+    isPublished
+  };
+  if (!body.title || !body.excerpt || !body.content) {
+    const el = document.getElementById('blogEditorAlert');
+    el.style.display='flex'; el.className='alert alert-error'; el.textContent='Title, excerpt and content are required.'; return;
+  }
+  const url = id ? `/admin/blog/${id}` : '/admin/blog';
+  const method = id ? 'PATCH' : 'POST';
+  const { ok, data } = await apiCall(url, method, body);
+  if (ok) { closeBlogEditor(); loadAdminBlog(); } else alert(data.message || 'Failed to save.');
+}
+
+async function deleteBlogPost(id) {
+  if (!confirm('Delete this article?')) return;
+  const { ok } = await apiCall(`/admin/blog/${id}`, 'DELETE');
+  if (ok) loadAdminBlog(); else alert('Failed to delete.');
+}
+
+// =================== ADMIN — TESTIMONIALS ===================
+async function loadAdminTestimonials() {
+  const { ok, data } = await apiCall('/admin/testimonials');
+  const tbody = document.getElementById('testimonialsAdminTable');
+  if (!ok || !data.testimonials.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><div class="empty-state-text">No testimonials yet.</div></td></tr>'; return;
+  }
+  const stars = n => '⭐'.repeat(n);
+  tbody.innerHTML = data.testimonials.map(t => `
+    <tr>
+      <td><strong>${t.name}</strong><div style="font-size:11px;color:var(--gray-500)">${t.city||''}</div></td>
+      <td>${t.course}</td>
+      <td>${stars(t.rating)}</td>
+      <td style="max-width:200px;font-size:12px;color:var(--gray-600)">${t.text.substring(0,100)}${t.text.length>100?'...':''}</td>
+      <td><span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:50px;${t.isApproved?'background:#d1fae5;color:#065f46':'background:#fef3c7;color:#92400e'}">${t.isApproved?'Approved':'Pending'}</span></td>
+      <td style="display:flex;gap:6px">
+        ${!t.isApproved ? `<button onclick="moderateTestimonial('${t._id}',true)" style="padding:5px 10px;background:#d1fae5;color:#065f46;border:none;border-radius:6px;font-size:12px;cursor:pointer">✅ Approve</button>` : ''}
+        ${t.isApproved ? `<button onclick="moderateTestimonial('${t._id}',false)" style="padding:5px 10px;background:#fef3c7;color:#92400e;border:none;border-radius:6px;font-size:12px;cursor:pointer">⏸ Reject</button>` : ''}
+        <button onclick="deleteTestimonial('${t._id}')" style="padding:5px 10px;background:#fee2e2;color:#991b1b;border:none;border-radius:6px;font-size:12px;cursor:pointer">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function moderateTestimonial(id, isApproved) {
+  const { ok } = await apiCall(`/admin/testimonials/${id}`, 'PATCH', { isApproved });
+  if (ok) loadAdminTestimonials(); else alert('Failed.');
+}
+async function deleteTestimonial(id) {
+  if (!confirm('Delete this testimonial?')) return;
+  const { ok } = await apiCall(`/admin/testimonials/${id}`, 'DELETE');
+  if (ok) loadAdminTestimonials(); else alert('Failed.');
+}
+
+// =================== ADMIN — ANALYTICS ===================
+let chartsCreated = {};
+
+async function loadAnalytics() {
+  const { ok, data } = await apiCall('/admin/analytics');
+  if (!ok) return;
+  const a = data.analytics;
+
+  // Stat boxes
+  const statsRow = document.getElementById('analyticsStatsRow');
+  if (statsRow) {
+    statsRow.innerHTML = `
+      <div class="stat-box"><div class="stat-box-num">${a.conversionFunnel.total}</div><div class="stat-box-label">Total Leads</div></div>
+      <div class="stat-box"><div class="stat-box-num">${a.conversionFunnel.converted}</div><div class="stat-box-label">Converted</div></div>
+      <div class="stat-box"><div class="stat-box-num">${a.conversionFunnel.total ? Math.round(a.conversionFunnel.converted/a.conversionFunnel.total*100) : 0}%</div><div class="stat-box-label">Conversion Rate</div></div>
+    `;
+  }
+
+  // Funnel
+  const funnel = document.getElementById('funnelDisplay');
+  if (funnel) {
+    const { total, contacted, converted } = a.conversionFunnel;
+    funnel.innerHTML = [
+      { label: 'Total Leads', val: total, color: '#1a56db' },
+      { label: 'Contacted', val: contacted, color: '#10b981' },
+      { label: 'Converted', val: converted, color: '#f59e0b' }
+    ].map(f => `
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+          <span>${f.label}</span><strong>${f.val}</strong>
+        </div>
+        <div style="height:8px;background:var(--gray-100);border-radius:50px">
+          <div style="height:100%;width:${total ? f.val/total*100 : 0}%;background:${f.color};border-radius:50px;transition:width 0.6s"></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Lead Trend Chart
+  const ltCtx = document.getElementById('leadTrendChart');
+  if (ltCtx && typeof Chart !== 'undefined') {
+    if (chartsCreated.leadTrend) chartsCreated.leadTrend.destroy();
+    chartsCreated.leadTrend = new Chart(ltCtx, {
+      type: 'line',
+      data: {
+        labels: a.leadTrend.map(d => d._id.slice(5)),
+        datasets: [{ label: 'Leads', data: a.leadTrend.map(d => d.count), borderColor: '#1a56db', backgroundColor: 'rgba(26,86,219,0.08)', tension: 0.4, fill: true, pointRadius: 4 }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+  }
+
+  // Course Chart
+  const ccCtx = document.getElementById('courseChart');
+  if (ccCtx && typeof Chart !== 'undefined') {
+    if (chartsCreated.courseChart) chartsCreated.courseChart.destroy();
+    const colors = ['#1a56db','#10b981','#f59e0b','#7c3aed','#ef4444','#0891b2','#059669','#d97706'];
+    chartsCreated.courseChart = new Chart(ccCtx, {
+      type: 'bar',
+      data: {
+        labels: a.courseWise.map(d => d._id || 'Unknown'),
+        datasets: [{ data: a.courseWise.map(d => d.count), backgroundColor: colors }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+  }
+
+  // Appointments Doughnut
+  const apCtx = document.getElementById('apptChart');
+  if (apCtx && typeof Chart !== 'undefined') {
+    if (chartsCreated.apptChart) chartsCreated.apptChart.destroy();
+    const apptColors = { Pending:'#fbbf24', Confirmed:'#10b981', Completed:'#1a56db', Cancelled:'#ef4444' };
+    chartsCreated.apptChart = new Chart(apCtx, {
+      type: 'doughnut',
+      data: {
+        labels: a.appointmentStats.map(d => d._id),
+        datasets: [{ data: a.appointmentStats.map(d => d.count), backgroundColor: a.appointmentStats.map(d => apptColors[d._id] || '#ccc') }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+    });
+  }
+}
+
+// =================== HOOK INTO switchAdminTab ===================
+const _origSwitchAdminTab = typeof switchAdminTab === 'function' ? switchAdminTab : null;
+function switchAdminTab(tab, el) {
+  // Hide all tabs
+  document.querySelectorAll('[id^="admin-tab-"]').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.admin-sidebar-item').forEach(i => i.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const tabEl = document.getElementById(`admin-tab-${tab}`);
+  if (tabEl) tabEl.style.display = 'block';
+  // Load data for the tab
+  if (tab === 'dashboard') loadDashboard();
+  else if (tab === 'leads') loadLeads();
+  else if (tab === 'users') loadUsers();
+  else if (tab === 'logins') loadLoginUsers();
+  else if (tab === 'appointments') loadAppointments();
+  else if (tab === 'blog') { loadAdminBlog(); }
+  else if (tab === 'testimonials') loadAdminTestimonials();
+  else if (tab === 'analytics') loadAnalytics();
+}
+
+// =================== HOOK INTO showPage for new pages ===================
+const _origShowPage = typeof showPage === 'function' ? showPage : null;
+// Override showPage to handle new pages
+const _showPageBase = window.showPage;
+window.showPage = function(page) {
+  if (page === 'booking') {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('page-booking');
+    if (el) { el.classList.add('active'); initBookingPage(); window.scrollTo(0,0); return; }
+  }
+  if (page === 'blog') {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('page-blog');
+    if (el) { el.classList.add('active'); loadBlog('All'); window.scrollTo(0,0); return; }
+  }
+  if (_showPageBase) _showPageBase(page);
+};
+
+// =================== SCROLL TO TOP BUTTON ===================
+(function() {
+  const btn = document.getElementById('scrollTopBtn');
+  if (!btn) return;
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      btn.style.opacity = '1';
+      btn.style.transform = 'translateY(0)';
+    } else {
+      btn.style.opacity = '0';
+      btn.style.transform = 'translateY(20px)';
+    }
+  }, { passive: true });
+  // Hover effect
+  btn.addEventListener('mouseenter', () => { btn.style.background = 'var(--blue-800)'; btn.style.transform = 'translateY(-3px)'; });
+  btn.addEventListener('mouseleave', () => { btn.style.background = 'var(--blue-700)'; if (window.scrollY > 400) btn.style.transform = 'translateY(0)'; });
+})();
+
+// =================== COOKIE CONSENT ===================
+function showCookieBanner() {
+  const consent = localStorage.getItem('ambipath_cookie_consent');
+  if (!consent) {
+    setTimeout(() => {
+      const banner = document.getElementById('cookieBanner');
+      if (banner) banner.style.transform = 'translateY(0)';
+    }, 2500);
+  }
+}
+function acceptCookies() {
+  localStorage.setItem('ambipath_cookie_consent', 'accepted');
+  const banner = document.getElementById('cookieBanner');
+  if (banner) { banner.style.transform = 'translateY(100%)'; }
+  // Show thank-you toast
+  if (typeof showToast === 'function') showToast('✅ Preferences saved. Thank you!', 'success');
+}
+function declineCookies() {
+  localStorage.setItem('ambipath_cookie_consent', 'declined');
+  const banner = document.getElementById('cookieBanner');
+  if (banner) { banner.style.transform = 'translateY(100%)'; }
+}
+showCookieBanner();
+
+// =================== TOP LOADING BAR ===================
+const _loadingBar = document.getElementById('topLoadingBar');
+function startLoadingBar() {
+  if (!_loadingBar) return;
+  _loadingBar.style.display = 'block';
+  _loadingBar.style.width = '0%';
+  setTimeout(() => { _loadingBar.style.width = '70%'; }, 50);
+}
+function completeLoadingBar() {
+  if (!_loadingBar) return;
+  _loadingBar.style.width = '100%';
+  setTimeout(() => { _loadingBar.style.display = 'none'; _loadingBar.style.width = '0%'; }, 400);
+}
+// Hook into showPage to trigger the loading bar
+const __showPageFinal = window.showPage;
+window.showPage = function(page) {
+  startLoadingBar();
+  __showPageFinal(page);
+  setTimeout(completeLoadingBar, 350);
+};
+
+// =================== LIVE VISITOR COUNTER (Simulated) ===================
+(function() {
+  const stats = document.querySelectorAll('[data-stat-count]');
+  if (!stats.length) return;
+  stats.forEach(el => {
+    const target = parseInt(el.getAttribute('data-stat-count')) || 0;
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current.toLocaleString('en-IN') + (el.getAttribute('data-stat-suffix') || '');
+      if (current >= target) clearInterval(timer);
+    }, 25);
+  });
+})();
+
+// =================== EXAM COUNTDOWN (JEE/NEET 2027) ===================
+(function() {
+  const examDate = new Date('2027-04-01T08:00:00'); // JEE Main 2027 approx
+  const countdownEl = document.getElementById('examCountdown');
+  if (!countdownEl) return;
+  function updateCountdown() {
+    const now = new Date();
+    const diff = examDate - now;
+    if (diff <= 0) { countdownEl.textContent = 'Exam season has begun!'; return; }
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hrs  = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const secs = Math.floor((diff % (1000*60)) / 1000);
+    countdownEl.innerHTML = `
+      <span style="font-size:28px;font-weight:800;color:var(--blue-700)">${days}</span><span style="font-size:11px;color:var(--gray-500);display:block">Days</span>
+      <span style="font-size:24px;color:var(--gray-400);margin:0 4px">:</span>
+      <span style="font-size:28px;font-weight:800;color:var(--blue-700)">${String(hrs).padStart(2,'0')}</span><span style="font-size:11px;color:var(--gray-500);display:block">Hrs</span>
+      <span style="font-size:24px;color:var(--gray-400);margin:0 4px">:</span>
+      <span style="font-size:28px;font-weight:800;color:var(--blue-700)">${String(mins).padStart(2,'0')}</span><span style="font-size:11px;color:var(--gray-500);display:block">Min</span>
+      <span style="font-size:24px;color:var(--gray-400);margin:0 4px">:</span>
+      <span style="font-size:28px;font-weight:800;color:#ef4444">${String(secs).padStart(2,'0')}</span><span style="font-size:11px;color:var(--gray-500);display:block">Sec</span>
+    `;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
 
 </script>
 </body>

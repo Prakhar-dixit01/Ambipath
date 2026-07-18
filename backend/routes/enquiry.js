@@ -1,4 +1,3 @@
-
 const express = require('express');
 const router = express.Router();
 const nodemailer = require('nodemailer');
@@ -6,13 +5,9 @@ const Enquiry = require('../models/Enquiry');
 const { protect } = require('../middleware/auth');
 
 router.get('/', (req, res) => {
-  res.json({
-    success: true,
-    message: "Enquiry API working 🚀"
-  });
+  res.json({ success: true, message: "Enquiry API working 🚀" });
 });
 
-// Email transporter
 const createTransporter = () => {
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) return null;
   return nodemailer.createTransport({
@@ -21,15 +16,11 @@ const createTransporter = () => {
   });
 };
 
-
-
-// Send notification emails
 const sendNotificationEmails = async (enquiry) => {
   const transporter = createTransporter();
   if (!transporter) return;
 
   try {
-    // Admin notification
     await transporter.sendMail({
       from: `"Ambipath Website" <${process.env.EMAIL_USER}>`,
       to: 'ambipath.counseling@gmail.com',
@@ -56,7 +47,6 @@ const sendNotificationEmails = async (enquiry) => {
       `
     });
 
-    // Student auto-response
     await transporter.sendMail({
       from: `"Ambipath Career Counseling" <${process.env.EMAIL_USER}>`,
       to: enquiry.email,
@@ -75,7 +65,6 @@ const sendNotificationEmails = async (enquiry) => {
               <h4 style="margin: 0 0 10px; color: #1a56db;">📞 Need immediate help?</h4>
               <p style="margin: 5px 0;">📱 Call/WhatsApp: <a href="tel:7408285931" style="color: #1a56db; font-weight: bold;">7408285931</a></p>
               <p style="margin: 5px 0;">📧 Email: <a href="mailto:ambipath.counseling@gmail.com" style="color: #1a56db;">ambipath.counseling@gmail.com</a></p>
-              <p style="margin: 5px 0;">📸 Instagram: <a href="https://www.instagram.com/ambipath.education" style="color: #1a56db;">@ambipath.education</a></p>
             </div>
             <p style="color: #666; font-size: 14px;">We look forward to helping you find the perfect career path!</p>
           </div>
@@ -91,8 +80,6 @@ const sendNotificationEmails = async (enquiry) => {
 };
 
 // @route   POST /api/enquiry
-// @desc    Submit new enquiry
-// @access  Public
 router.post('/', async (req, res) => {
   console.log("🔥 ENQUIRY HIT:", req.body);
 
@@ -103,10 +90,9 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Name, phone, email and course are required' });
     }
 
-    const enquiry = await Enquiry.create({ name, phone, email, course, message });
-    console.log('✅ Enquiry saved to MongoDB:', enquiry._id);
+    const enquiry = Enquiry.create({ name, phone, email, course, message });
+    console.log('✅ Enquiry saved to SQLite:', enquiry._id);
 
-    // Send emails in background (non-blocking)
     sendNotificationEmails(enquiry);
 
     res.status(201).json({
@@ -115,26 +101,19 @@ router.post('/', async (req, res) => {
       enquiryId: enquiry._id
     });
   } catch (error) {
-    if (error.name === 'ValidationError') {
-      const messages = Object.values(error.errors).map(e => e.message);
-      return res.status(400).json({ success: false, message: messages[0] });
-    }
     console.error('❌ ENQUIRY ERROR:', error);
     res.status(500).json({ success: false, message: 'Server error. Please try again.' });
   }
 });
 
 // @route   GET /api/enquiry/my
-// @desc    Get user's own enquiries
-// @access  Private (Student)
 router.get('/my', protect, async (req, res) => {
   try {
-    const enquiries = await Enquiry.find({ email: req.user.email }).sort({ createdAt: -1 });
+    const enquiries = Enquiry.findByEmail(req.user.email);
     res.json({ success: true, enquiries });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
-
 
 module.exports = router;

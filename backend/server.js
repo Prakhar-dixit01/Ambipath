@@ -1,19 +1,37 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
 require('dotenv').config();
 
+// Initialize SQLite DB (runs table creation on startup)
+require('./db/database');
+
 const authRoutes = require('./routes/auth');
 const enquiryRoutes = require('./routes/enquiry');
 const adminRoutes = require('./routes/admin');
+const appointmentRoutes = require('./routes/appointments');
+const blogRoutes = require('./routes/blog');
+const testimonialRoutes = require('./routes/testimonials');
 
 const app = express();
 
 // Security Middleware
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com", "https://accounts.google.com", "https://cdn.jsdelivr.net"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
+      imgSrc: ["'self'", "data:", "https:", "http:"],
+      connectSrc: ["'self'", "http://localhost:5000", "http://localhost:3001", "https://accounts.google.com"],
+      frameSrc: ["https://accounts.google.com"],
+    },
+  },
+  crossOriginEmbedderPolicy: false,
+}));
 
 // Rate Limiting
 const limiter = rateLimit({
@@ -26,11 +44,16 @@ app.use('/api/', limiter);
 // CORS
 const allowedOrigins = [
   process.env.FRONTEND_URL || 'http://localhost:3000',
+  'http://localhost:3001',
   'http://localhost:5173',
   'http://localhost:5500',
   'http://127.0.0.1:5500',
   'http://localhost:60050',
   'http://127.0.0.1:60050',
+  'http://localhost:5000',
+  'http://127.0.0.1:5000',
+  'http://localhost:8877',
+  'http://127.0.0.1:8877',
   'null'
 ];
 app.use(cors({
@@ -52,56 +75,48 @@ app.use(express.urlencoded({ extended: true }));
 const frontendPath = path.join(__dirname, '../frontend');
 app.use(express.static(frontendPath));
 
-// MongoDB Connection
-const dbURI = process.env.MONGODB_URI;
+// Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/enquiry', enquiryRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/appointments', appointmentRoutes);
+app.use('/api/blog', blogRoutes);
+app.use('/api/testimonials', testimonialRoutes);
+console.log('✅ All routes registered: auth, enquiry, admin, appointments, blog, testimonials');
 
-mongoose.connect(dbURI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-  .then(() => {
-    console.log(`✅ MongoDB Connected Successfully to ${dbURI}`);
+// Health Check
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'OK', message: 'Ambipath API is running (SQLite)', timestamp: new Date() });
+});
 
-    // Routes
-    app.use('/api/auth', authRoutes);
-    app.use('/api/enquiry', enquiryRoutes);
-    app.use('/api/admin', adminRoutes);
+// 404 Handler
+app.use('*', (req, res) => {
+  if (req.originalUrl.startsWith('/api/')) {
+    return res.status(404).json({ success: false, message: 'Route not found' });
+  }
+  res.sendFile(path.join(frontendPath, 'index.html'));
+});
 
-    // Health Check
-    app.get('/api/health', (req, res) => {
-      res.json({ status: 'OK', message: 'Ambipath API is running', timestamp: new Date() });
-    });
-
-    // 404 Handler
-    app.use('*', (req, res) => {
-      res.status(404).json({ success: false, message: 'Route not found' });
-    });
-
-    // Global Error Handler
-    app.use((err, req, res, next) => {
-      console.error(err.stack);
-      res.status(err.status || 500).json({
-        success: false,
-        message: err.message || 'Internal Server Error'
-      });
-    });
-
-    const PORT = process.env.PORT || 5000;
-    const server = app.listen(PORT, () => {
-      console.log(`🚀 Ambipath Server running on port ${PORT}`);
-      console.log(`🌐 API available at http://localhost:${PORT}/api`);
-    });
-
-    server.on('error', (err) => {
-      if (err.code === 'EADDRINUSE') {
-        console.error(`❌ Port ${PORT} is already in use. Set PORT to a free port or stop the process using it.`);
-        process.exit(1);
-      }
-      throw err;
-    });
-  })
-  .catch(err => {
-    console.error('❌ MongoDB connection error:', err);
-    console.error('The server will not start until MongoDB is available.');
-    process.exit(1);
+// Global Error Handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || 'Internal Server Error'
   });
+});
+
+const PORT = process.env.PORT || 5000;
+const server = app.listen(PORT, () => {
+  console.log(`🚀 Ambipath Server running on port ${PORT}`);
+  console.log(`🌐 API available at http://localhost:${PORT}/api`);
+  console.log(`🗄️  Database: SQLite (local file - no cloud required)`);
+});
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`❌ Port ${PORT} is already in use. Set PORT to a free port or stop the process using it.`);
+    process.exit(1);
+  }
+  throw err;
+});

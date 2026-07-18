@@ -4,1434 +4,1232 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Portal — Ambipath</title>
+  <title>Ambipath Admin Portal | Secure Access</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     :root {
-      --blue-50: #eff6ff;
-      --blue-100: #dbeafe;
-      --blue-200: #bfdbfe;
-      --blue-600: #2563eb;
-      --blue-700: #1d4ed8;
-      --blue-800: #1e40af;
-      --blue-900: #1e3a8f;
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --indigo-800: #3730a3;
+      --indigo-900: #312e81;
+      --indigo-950: #1e1b4b;
       --gray-50: #f8fafc;
       --gray-100: #f1f5f9;
       --gray-200: #e2e8f0;
       --gray-400: #94a3b8;
       --gray-500: #64748b;
       --gray-600: #475569;
-      --gray-700: #334155;
-      --gray-800: #1e293b;
-      --gray-900: #0f172a;
-      --green: #059669;
-      --yellow: #d97706;
-      --red: #dc2626;
-      --orange: #ea580c;
-      --radius: 10px;
-      --radius-lg: 14px;
+      --gold-50: #fffbeb;
+      --gold-200: #fde68a;
+      --gold-600: #d97706;
+      --radius-xl: 24px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --smooth: all 0.3s ease;
+      --spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--gray-50);
-      color: var(--gray-900);
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f1f5f9;
+      color: var(--indigo-950);
+      overflow-x: hidden;
     }
 
-    /* ===== LOGIN SCREEN ===== */
-    #loginScreen {
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* AUTH PAGE */
+    .auth-page {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #1a3a8f 0%, #1a56db 60%, #2563eb 100%);
+      background: radial-gradient(circle at top right, var(--indigo-50), white);
+      padding: 20px;
     }
 
-    .login-card {
+    .auth-card {
       background: white;
-      border-radius: 20px;
-      padding: 44px 40px;
+      padding: 48px;
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
       width: 100%;
-      max-width: 400px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      max-width: 440px;
+      border: 1px solid var(--indigo-50);
     }
 
-    .login-logo {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .login-logo-icon {
-      width: 56px;
-      height: 56px;
-      background: linear-gradient(135deg, var(--blue-700), var(--blue-900));
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-    }
-
-    .login-logo-icon svg {
-      width: 28px;
-      height: 28px;
-      fill: white;
-    }
-
-    .login-title {
-      font-size: 22px;
+    .auth-title {
+      font-size: 28px;
       font-weight: 800;
-      color: var(--blue-900);
       text-align: center;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
 
-    .login-sub {
-      font-size: 13px;
-      color: var(--gray-500);
+    .auth-sub {
       text-align: center;
-      margin-bottom: 28px;
+      color: var(--gray-500);
+      margin-bottom: 32px;
+      font-size: 14px;
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .form-label {
       display: block;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--gray-600);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      color: var(--indigo-900);
     }
 
-    .form-input {
+    .form-input,
+    .form-select,
+    .form-textarea {
       width: 100%;
-      padding: 12px 14px;
-      border: 2px solid var(--gray-200);
-      border-radius: var(--radius);
-      font-size: 15px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--gray-200);
       font-family: inherit;
-      outline: none;
-      transition: border-color .2s;
+      font-size: 14.5px;
+      transition: var(--smooth);
     }
 
     .form-input:focus {
-      border-color: var(--blue-600);
+      border-color: var(--indigo-600);
+      outline: none;
+      box-shadow: 0 0 0 4px var(--indigo-50);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
-      border: none;
-      border-radius: 50px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all .2s;
+      transition: var(--spring);
+      border: none;
+      font-family: inherit;
+      text-decoration: none;
+      font-size: 14px;
+      justify-content: center;
     }
 
     .btn-primary {
-      background: var(--blue-700);
+      background: var(--indigo-600);
       color: white;
-      width: 100%;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.4);
     }
 
     .btn-primary:hover {
-      background: var(--blue-800);
-      transform: translateY(-1px);
+      transform: translateY(-3px);
+      background: var(--indigo-700);
     }
 
-    #loginAlert {
-      margin-bottom: 16px;
-      padding: 10px 14px;
-      border-radius: var(--radius);
+    .alert {
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 20px;
       font-size: 13px;
-      display: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .alert-error {
       background: #fee2e2;
       color: #b91c1c;
-      border: 1px solid #fca5a5;
+      border: 1px solid #fecaca;
     }
 
     .alert-success {
-      background: #d1fae5;
-      color: #065f46;
-      border: 1px solid #6ee7b7;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
     }
 
-    /* ===== DASHBOARD LAYOUT ===== */
-    #dashboard {
-      display: none;
+    /* ADMIN LAYOUT */
+    .admin-layout {
+      display: flex;
       min-height: 100vh;
     }
 
-    .admin-top {
-      background: linear-gradient(135deg, #1a3a8f, #1d4ed8);
-      padding: 16px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    .admin-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: white;
-      font-weight: 800;
-      font-size: 17px;
-    }
-
-    .admin-brand-icon {
-      width: 36px;
-      height: 36px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-
-    .admin-top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .admin-top-badge {
-      background: rgba(255, 255, 255, 0.15);
-      color: white;
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .logout-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 8px 16px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .logout-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .admin-body {
-      display: flex;
-    }
-
     .admin-sidebar {
-      width: 220px;
-      min-height: calc(100vh - 60px);
-      background: white;
-      border-right: 1px solid var(--gray-200);
-      padding: 20px 0;
-      flex-shrink: 0;
-      position: sticky;
-      top: 60px;
-      height: calc(100vh - 60px);
-      overflow-y: auto;
-    }
-
-    .sidebar-nav-item {
+      width: 260px;
+      background: var(--indigo-950);
+      color: white;
+      padding: 24px 14px;
       display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 22px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gray-600);
-      cursor: pointer;
-      transition: .15s;
-      border-left: 3px solid transparent;
+      flex-direction: column;
+      gap: 4px;
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
     }
 
-    .sidebar-nav-item:hover {
-      background: var(--blue-50);
-      color: var(--blue-700);
-    }
-
-    .sidebar-nav-item.active {
-      background: var(--blue-50);
-      color: var(--blue-700);
-      border-left-color: var(--blue-700);
-    }
-
-    .sidebar-nav-icon {
-      font-size: 16px;
-    }
-
-    .sidebar-section {
-      font-size: 10px;
-      font-weight: 700;
+    .admin-sidebar-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.3);
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--gray-400);
-      padding: 16px 22px 6px;
+      margin: 20px 10px 8px;
     }
 
-    .admin-content {
-      flex: 1;
-      padding: 28px;
-      overflow-x: auto;
-    }
-
-    .admin-view {
-      display: none;
-    }
-
-    .admin-view.active {
-      display: block;
-    }
-
-    /* ===== STATS CARDS ===== */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-
-    .stat-card {
-      background: white;
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      border: 1px solid var(--gray-200);
-      transition: .2s;
-    }
-
-    .stat-card:hover {
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    }
-
-    .stat-card-top {
+    .admin-sidebar-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .stat-card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-
-    .stat-card-num {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--gray-900);
-      line-height: 1;
-    }
-
-    .stat-card-lbl {
-      font-size: 12px;
-      color: var(--gray-500);
-      margin-top: 4px;
-      font-weight: 600;
-    }
-
-    .stat-card-trend {
-      font-size: 11px;
-      margin-top: 8px;
-      font-weight: 600;
-    }
-
-    /* ===== TABLE ===== */
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
       gap: 12px;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--gray-900);
-    }
-
-    .section-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .filter-select {
-      padding: 9px 12px;
-      border: 1.5px solid var(--gray-200);
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--gray-700);
-      cursor: pointer;
-      outline: none;
-      background: white;
-    }
-
-    .filter-select:focus {
-      border-color: var(--blue-600);
-    }
-
-    .search-input {
-      padding: 9px 14px;
-      border: 1.5px solid var(--gray-200);
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
-      width: 200px;
-    }
-
-    .search-input:focus {
-      border-color: var(--blue-600);
-    }
-
-    .icon-btn {
-      padding: 9px 16px;
-      border: 1.5px solid var(--gray-200);
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      background: white;
-      color: var(--gray-700);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .icon-btn:hover {
-      background: var(--blue-50);
-      color: var(--blue-700);
-      border-color: var(--blue-200);
-    }
-
-    .icon-btn.green {
-      background: #d1fae5;
-      color: #065f46;
-      border-color: #6ee7b7;
-    }
-
-    .table-wrap {
-      background: white;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--gray-200);
-      overflow: hidden;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    thead {
-      background: var(--gray-50);
-    }
-
-    th {
-      padding: 12px 16px;
-      text-align: left;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      color: var(--gray-500);
-      white-space: nowrap;
-      border-bottom: 1px solid var(--gray-200);
-    }
-
-    td {
-      padding: 14px 16px;
-      font-size: 13px;
-      color: var(--gray-700);
-      border-bottom: 1px solid var(--gray-100);
-      vertical-align: middle;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: var(--blue-50);
-    }
-
-    .td-name {
-      font-weight: 700;
-      color: var(--gray-900);
-    }
-
-    .td-course {
-      font-weight: 600;
-      color: var(--blue-800);
-      font-size: 12px;
-    }
-
-    .td-date {
-      color: var(--gray-400);
-      font-size: 12px;
-    }
-
-    .td-msg {
-      color: var(--gray-500);
-      font-size: 12px;
-      max-width: 180px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* ===== STATUS PILLS ===== */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .4px;
-      white-space: nowrap;
-    }
-
-    .status-Pending {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .status-Contacted {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .status-Converted {
-      background: #d1fae5;
-      color: #065f46;
-    }
-
-    .status-Not-Interested {
-      background: #fee2e2;
-      color: #7f1d1d;
-    }
-
-    /* ===== STATUS QUICK CHANGE ===== */
-    .status-select {
-      padding: 5px 8px;
-      border: 1.5px solid var(--gray-200);
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      outline: none;
-      background: white;
-      color: var(--gray-700);
-    }
-
-    .status-select:focus {
-      border-color: var(--blue-600);
-    }
-
-    .action-btn {
-      padding: 5px 10px;
-      border: none;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: .15s;
-    }
-
-    .action-btn.save {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .action-btn.save:hover {
-      background: #1e40af;
-      color: white;
-    }
-
-    .action-btn.delete {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    .action-btn.delete:hover {
-      background: #b91c1c;
-      color: white;
-    }
-
-    /* ===== MODAL ===== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      display: none;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: white;
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      width: 100%;
-      max-width: 480px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--blue-900);
-      margin-bottom: 6px;
-    }
-
-    .modal-sub {
-      font-size: 13px;
-      color: var(--gray-500);
-      margin-bottom: 22px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .modal-action-btn {
-      padding: 11px 22px;
-      border-radius: 50px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      transition: var(--smooth);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       border: none;
-      font-family: inherit;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+
+    .admin-sidebar-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+    }
+
+    .admin-sidebar-item.active {
+      background: var(--indigo-600);
+      color: white;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.4);
+    }
+
+    .admin-main {
       flex: 1;
+      margin-left: 260px;
+      padding: 40px;
     }
 
-    .modal-cancel {
-      background: var(--gray-100);
-      color: var(--gray-600);
+    .admin-header {
+      margin-bottom: 40px;
     }
 
-    .modal-save {
-      background: var(--blue-700);
-      color: white;
+    .admin-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--indigo-950);
     }
 
-    .modal-save:hover {
-      background: var(--blue-800);
-    }
-
-    /* ===== EMPTY STATE ===== */
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--gray-400);
-    }
-
-    .empty-state-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-
-    .empty-state-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--gray-600);
-      margin-bottom: 6px;
-    }
-
-    .empty-state-sub {
-      font-size: 13px;
-    }
-
-    /* ===== PAGINATION ===== */
-    .pagination {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-      justify-content: flex-end;
-    }
-
-    .page-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid var(--gray-200);
-      background: white;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gray-700);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: .15s;
-    }
-
-    .page-btn:hover {
-      background: var(--blue-50);
-      color: var(--blue-700);
-      border-color: var(--blue-200);
-    }
-
-    .page-btn.active {
-      background: var(--blue-700);
-      color: white;
-      border-color: var(--blue-700);
-    }
-
-    .page-info {
-      font-size: 12px;
+    .admin-header p {
       color: var(--gray-500);
-      padding: 0 8px;
+      margin-top: 4px;
     }
 
-    /* ===== USER CARDS ===== */
-    .users-grid {
+    .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+      transition: var(--spring);
+    }
+
+    .stat-box:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-box.primary {
+      background: linear-gradient(135deg, var(--indigo-800), var(--indigo-600));
+      color: white;
+    }
+
+    .stat-box-num {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stat-box-label {
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    .admin-card {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .admin-card-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--gray-50);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 16px;
     }
 
-    .user-card {
-      background: white;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--gray-200);
-      padding: 20px;
-      transition: .2s;
-    }
-
-    .user-card:hover {
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-      border-color: var(--blue-200);
-    }
-
-    .user-card-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .user-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue-600), var(--blue-900));
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .admin-card-title {
       font-size: 18px;
       font-weight: 800;
-      color: white;
-      flex-shrink: 0;
-      overflow: hidden;
+      color: var(--indigo-950);
     }
 
-    .user-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .user-name {
-      font-weight: 700;
-      color: var(--gray-900);
-      font-size: 14px;
-    }
-
-    .user-email {
-      font-size: 12px;
-      color: var(--gray-500);
-    }
-
-    .user-details {
+    .analytics-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      margin-bottom: 40px;
     }
 
-    .user-detail-item label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      color: var(--gray-400);
-      font-weight: 700;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .user-detail-item span {
-      font-size: 12px;
-      color: var(--gray-700);
-      font-weight: 500;
-    }
-
-    /* Responsive */
-    @media(max-width:768px) {
-      .admin-sidebar {
-        display: none;
-      }
-
-      .admin-content {
-        padding: 16px;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media(max-width:480px) {
-      .stats-grid {
+    @media (max-width: 1024px) {
+      .analytics-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Loading spinner */
-    .spinner {
-      width: 20px;
-      height: 20px;
-      border: 3px solid rgba(255, 255, 255, 0.3);
-      border-top-color: var(--blue-700);
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-      display: inline-block;
+    .chart-container {
+      position: relative;
+      height: 300px;
+      width: 100%;
     }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
     }
 
-    /* Toast */
-    #toast {
+    .admin-table th {
+      background: var(--gray-50);
+      padding: 16px 24px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+
+    .admin-table td {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--gray-50);
+      font-size: 14px;
+    }
+
+    .admin-table tr:hover td {
+      background: var(--indigo-50);
+    }
+
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-contacted {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-converted {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-notinterested {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    /* MODALS */
+    .modal-overlay {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--gray-900);
-      color: white;
-      padding: 12px 20px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 2000;
+      inset: 0;
+      background: rgba(6, 15, 35, 0.55);
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(8px);
       opacity: 0;
-      transition: opacity .3s;
       pointer-events: none;
+      transition: opacity 0.3s ease;
     }
 
-    #toast.show {
+    .modal-overlay.open {
       opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      padding: 40px;
+      transform: scale(0.9);
+      transition: var(--spring);
+    }
+
+    .modal-overlay.open .modal {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gray-100);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: var(--smooth);
+    }
+
+    .modal-close:hover {
+      background: var(--gray-200);
+      transform: rotate(90deg);
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .filter-input {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      flex: 1;
+    }
+
+    .filter-select {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      width: 160px;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 24px;
+    }
+
+    .page-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: var(--smooth);
+    }
+
+    .page-btn.active {
+      background: var(--indigo-600);
+      color: white;
+      border-color: var(--indigo-600);
+    }
+
+    .page-btn:hover:not(.active) {
+      background: var(--gray-50);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 40px;
+      color: var(--gray-400);
+    }
+
+    @media (max-width: 768px) {
+      .admin-sidebar {
+        width: 70px;
+        padding: 20px 10px;
+      }
+
+      .admin-sidebar-item span {
+        display: none;
+      }
+
+      .admin-sidebar-label {
+        display: none;
+      }
+
+      .admin-main {
+        margin-left: 70px;
+        padding: 20px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ===== LOGIN SCREEN ===== -->
-  <div id="loginScreen">
-    <div class="login-card">
-      <div class="login-logo">
-        <div class="login-logo-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-          </svg>
+  <!-- ADMIN LOGIN PAGE -->
+  <div id="page-login" class="page active">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div style="text-align:center;margin-bottom:24px">
+          <div
+            style="width:60px;height:60px;background:linear-gradient(135deg,var(--indigo-600),var(--indigo-800));border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto">
+            <svg viewBox="0 0 24 24" style="width:32px;height:32px;fill:white">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </div>
         </div>
-        <div style="font-size:11px;color:var(--gray-500);letter-spacing:1px;text-transform:uppercase;margin-top:4px">
-          Ambipath Admin</div>
+        <div class="auth-title">Admin Access</div>
+        <div class="auth-sub">Enter credentials to manage Ambipath</div>
+        <div id="loginAlert"></div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="admin@ambipath.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" id="loginBtn">Secure Log In</button>
+        </form>
+        <div style="text-align:center;margin-top:24px;">
+          <a href="index.html" style="color:var(--gray-500);font-size:13px;text-decoration:none;font-weight:600">← Back
+            to Public Site</a>
+        </div>
       </div>
-      <div class="login-title">Admin Portal</div>
-      <div class="login-sub">Sign in to manage enquiries & students</div>
-      <div id="loginAlert" class="alert-error"></div>
-      <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input type="email" class="form-input" id="adminEmail" placeholder="admin@ambipath.com"
-          value="ambipath.counseling@gmail.com">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Password</label>
-        <input type="password" class="form-input" id="adminPassword" placeholder="Enter admin password"
-          onkeydown="if(event.key==='Enter')doAdminLogin()">
-      </div>
-      <button class="btn btn-primary" onclick="doAdminLogin()" id="loginBtn">🔐 Sign In to Admin</button>
     </div>
   </div>
 
-  <!-- ===== DASHBOARD ===== -->
-  <div id="dashboard">
-    <!-- Top bar -->
-    <div class="admin-top">
-      <div class="admin-brand">
-        <div class="admin-brand-icon">🎓</div>
-        Ambipath Admin Portal
+  <!-- ADMIN DASHBOARD PAGE -->
+  <div id="page-admin" class="page">
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div style="padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:8px">
+          <div style="font-weight:800;color:white;font-size:16px;font-family:'Playfair Display',serif">Ambipath Admin
+          </div>
+          <div
+            style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;text-transform:uppercase;letter-spacing:1px">
+            Central Command</div>
+        </div>
+
+        <span class="admin-sidebar-label">Analytics</span>
+        <button class="admin-sidebar-item active" data-tab="dashboard">📊 <span>Overview</span></button>
+
+        <span class="admin-sidebar-label">Management</span>
+        <button class="admin-sidebar-item" data-tab="leads">👤 <span>Student Enquiries</span></button>
+        <button class="admin-sidebar-item" data-tab="users">🎓 <span>Registered Users</span></button>
+        <button class="admin-sidebar-item" data-tab="logins">🔑 <span>Login Activity</span></button>
+
+        <span class="admin-sidebar-label">System</span>
+        <button class="admin-sidebar-item" id="sidebarExportLeads">📥 <span>Export Data</span></button>
+        <button class="admin-sidebar-item" id="sidebarLogout" style="color:#f87171">🔓 <span>Log Out</span></button>
       </div>
-      <div class="admin-top-actions">
-        <span class="admin-top-badge" id="adminNameBadge">👋 Admin</span>
-        <button class="logout-btn" onclick="doAdminLogout()">🚪 Logout</button>
+
+      <div class="admin-main">
+        <!-- DASHBOARD TAB -->
+        <div id="admin-tab-dashboard">
+          <div class="admin-header">
+            <h1 id="welcomeTitle">Command Center</h1>
+            <p>Real-time platform statistics and activity.</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box primary" style="position:relative;overflow:hidden">
+              <div style="position:absolute;right:-10px;top:-10px;opacity:0.1;transform:scale(1.5)">
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="stat-box-num" id="statTotal">0</div>
+              <div class="stat-box-label" style="display:flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                Total Leads
+              </div>
+            </div>
+            <div class="stat-box" style="position:relative">
+              <div class="stat-box-num" id="statPending" style="color:var(--gold-600)">0</div>
+              <div class="stat-box-label" style="display:flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-600)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Pending Review
+              </div>
+            </div>
+            <div class="stat-box" style="position:relative">
+              <div class="stat-box-num" id="statContacted" style="color:var(--indigo-600)">0</div>
+              <div class="stat-box-label" style="display:flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--indigo-600)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                Contacted
+              </div>
+            </div>
+            <div class="stat-box" style="position:relative">
+              <div class="stat-box-num" id="statConverted" style="color:#15803d">0</div>
+              <div class="stat-box-label" style="display:flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Converted
+              </div>
+            </div>
+            <div class="stat-box" style="position:relative">
+              <div class="stat-box-num" id="statUsers">0</div>
+              <div class="stat-box-label" style="display:flex;align-items:center;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Total Users
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="admin-card" style="padding:24px">
+              <div class="admin-card-title" style="margin-bottom:20px">Lead Distribution</div>
+              <div class="chart-container">
+                <canvas id="statusChart"></canvas>
+              </div>
+            </div>
+            <div class="admin-card" style="padding:24px">
+              <div class="admin-card-title" style="margin-bottom:20px">Top Course Interests</div>
+              <div class="chart-container">
+                <canvas id="courseChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div class="admin-card-title">Recent Activity</div>
+              <button class="btn"
+                style="background:var(--indigo-50);color:var(--indigo-600);padding:8px 16px;font-size:12px"
+                id="viewAllLeadsBtn">View All Leads</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Mobile</th>
+                    <th>Program</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                  </tr>
+                </thead>
+                <tbody id="recentLeadsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEADS TAB -->
+        <div id="admin-tab-leads" style="display:none">
+          <div class="admin-header">
+            <h1>Enquiry Management</h1>
+            <p>Process and track all student enquiries.</p>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div class="filter-row">
+                <input class="filter-input" placeholder="Search by name, phone, or email..." id="leadsSearch">
+                <select class="filter-select" id="leadsStatusFilter">
+                  <option value="All">All Statuses</option>
+                  <option>Pending</option>
+                  <option>Contacted</option>
+                  <option>Converted</option>
+                  <option>Not Interested</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" style="padding:9px 18px;font-size:12px" id="exportLeadsBtn">📥 Export
+                CSV</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Contact Info</th>
+                    <th>Course</th>
+                    <th>Last Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTable"></tbody>
+              </table>
+            </div>
+            <div id="leadsPagination" class="pagination"></div>
+          </div>
+        </div>
+
+        <!-- USERS TAB -->
+        <div id="admin-tab-users" style="display:none">
+          <div class="admin-header">
+            <h1>Registered Students</h1>
+            <p>Database of all students who created an account.</p>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <input class="filter-input" placeholder="Search users..." id="usersSearch">
+              <button class="btn btn-primary" style="padding:9px 18px;font-size:12px" id="exportUsersBtn">📥 Export
+                CSV</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Joined On</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOGINS TAB -->
+        <div id="admin-tab-logins" style="display:none">
+          <div class="admin-header">
+            <h1>Session Tracking</h1>
+            <p>Monitor recent student login activity.</p>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <input class="filter-input" placeholder="Search logins..." id="loginsSearch">
+            </div>
+            <div style="overflow-x:auto">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Last Active</th>
+                  </tr>
+                </thead>
+                <tbody id="loginsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <div class="admin-body">
-      <!-- Sidebar -->
-      <div class="admin-sidebar">
-        <div class="sidebar-section">Navigation</div>
-        <div class="sidebar-nav-item active" onclick="switchView('overview', this)" id="nav-overview">
-          <span class="sidebar-nav-icon">📊</span> Dashboard
-        </div>
-        <div class="sidebar-nav-item" onclick="switchView('enquiries', this)" id="nav-enquiries">
-          <span class="sidebar-nav-icon">📋</span> All Enquiries
-        </div>
-        <div class="sidebar-section">Users</div>
-        <div class="sidebar-nav-item" onclick="switchView('users', this)" id="nav-users">
-          <span class="sidebar-nav-icon">👥</span> Registered Users
-        </div>
-        <div class="sidebar-section">Tools</div>
-        <div class="sidebar-nav-item" onclick="exportCSV()">
-          <span class="sidebar-nav-icon">📥</span> Export CSV
-        </div>
-      </div>
-
-      <!-- Main Content -->
-      <div class="admin-content">
-
-        <!-- ===== OVERVIEW VIEW ===== -->
-        <div class="admin-view active" id="view-overview">
-          <div class="section-header">
-            <div>
-              <div class="section-title">📊 Dashboard Overview</div>
-              <div style="font-size:12px;color:var(--gray-500);margin-top:2px">Live stats from your platform</div>
-            </div>
-            <button class="icon-btn" onclick="loadDashboard()">🔄 Refresh</button>
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-card-top">
-                <div>
-                  <div class="stat-card-num" id="stat-total">—</div>
-                  <div class="stat-card-lbl">Total Enquiries</div>
-                </div>
-                <div class="stat-card-icon" style="background:#eff6ff;font-size:22px">📋</div>
-              </div>
-              <div class="stat-card-trend" style="color:var(--blue-700)">All time</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-top">
-                <div>
-                  <div class="stat-card-num" id="stat-today">—</div>
-                  <div class="stat-card-lbl">Today's Enquiries</div>
-                </div>
-                <div class="stat-card-icon" style="background:#fefce8;font-size:22px">🟡</div>
-              </div>
-              <div class="stat-card-trend" style="color:var(--yellow)">Today</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-top">
-                <div>
-                  <div class="stat-card-num" id="stat-pending">—</div>
-                  <div class="stat-card-lbl">Pending</div>
-                </div>
-                <div class="stat-card-icon" style="background:#fefce8;font-size:22px">⏳</div>
-              </div>
-              <div class="stat-card-trend" style="color:var(--yellow)">Needs attention</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-top">
-                <div>
-                  <div class="stat-card-num" id="stat-contacted">—</div>
-                  <div class="stat-card-lbl">Contacted</div>
-                </div>
-                <div class="stat-card-icon" style="background:#eff6ff;font-size:22px">📞</div>
-              </div>
-              <div class="stat-card-trend" style="color:var(--blue-700)">In progress</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-top">
-                <div>
-                  <div class="stat-card-num" id="stat-converted">—</div>
-                  <div class="stat-card-lbl">Converted</div>
-                </div>
-                <div class="stat-card-icon" style="background:#d1fae5;font-size:22px">🎓</div>
-              </div>
-              <div class="stat-card-trend" style="color:var(--green)">Admitted</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-top">
-                <div>
-                  <div class="stat-card-num" id="stat-users">—</div>
-                  <div class="stat-card-lbl">Registered Users</div>
-                </div>
-                <div class="stat-card-icon" style="background:#f0fdf4;font-size:22px">👥</div>
-              </div>
-              <div class="stat-card-trend" style="color:var(--green)">Students</div>
-            </div>
-          </div>
-
-          <!-- Recent Enquiries -->
-          <div class="section-header">
-            <div class="section-title">🕐 Recent Enquiries</div>
-            <button class="icon-btn" onclick="switchView('enquiries', document.getElementById('nav-enquiries'))">View
-              All →</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Student</th>
-                  <th>Course</th>
-                  <th>Contact</th>
-                  <th>Status</th>
-                  <th>Date</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="recentTable">
-                <tr>
-                  <td colspan="6" class="empty-state">
-                    <div class="empty-state-icon">⏳</div>
-                    <div>Loading...</div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- ===== ENQUIRIES VIEW ===== -->
-        <div class="admin-view" id="view-enquiries">
-          <div class="section-header">
-            <div>
-              <div class="section-title">📋 All Enquiries</div>
-              <div style="font-size:12px;color:var(--gray-500);margin-top:2px" id="enquiryCount">Loading...</div>
-            </div>
-            <div class="section-actions">
-              <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search name, email, phone..."
-                oninput="debounceSearch()">
-              <select class="filter-select" id="statusFilter" onchange="loadEnquiries(1)">
-                <option value="All">All Status</option>
-                <option value="Pending">🟡 Pending</option>
-                <option value="Contacted">🔵 Contacted</option>
-                <option value="Converted">🟢 Converted</option>
-                <option value="Not Interested">🔴 Not Interested</option>
-              </select>
-              <button class="icon-btn green" onclick="exportCSV()">📥 Export CSV</button>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Student</th>
-                  <th>Course</th>
-                  <th>Contact</th>
-                  <th>Message</th>
-                  <th>Status</th>
-                  <th>Date</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="enquiriesTable">
-                <tr>
-                  <td colspan="8">
-                    <div class="empty-state">
-                      <div class="empty-state-icon">⏳</div>
-                      <div>Loading...</div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="pagination" id="enquiryPagination"></div>
-        </div>
-
-        <!-- ===== USERS VIEW ===== -->
-        <div class="admin-view" id="view-users">
-          <div class="section-header">
-            <div>
-              <div class="section-title">👥 Registered Students</div>
-              <div style="font-size:12px;color:var(--gray-500);margin-top:2px" id="usersCount">Loading...</div>
-            </div>
-            <div class="section-actions">
-              <input type="text" class="search-input" id="userSearchInput" placeholder="🔍 Search users..."
-                oninput="debounceUserSearch()">
-            </div>
-          </div>
-          <div class="users-grid" id="usersGrid">
-            <div class="empty-state">
-              <div class="empty-state-icon">⏳</div>
-              <div>Loading...</div>
-            </div>
-          </div>
-          <div class="pagination" id="usersPagination"></div>
-        </div>
-
-      </div><!-- /admin-content -->
-    </div><!-- /admin-body -->
-  </div><!-- /dashboard -->
-
-  <!-- ===== STATUS UPDATE MODAL ===== -->
+  <!-- STATUS UPDATE MODAL -->
   <div class="modal-overlay" id="statusModal">
-    <div class="modal-box">
-      <div class="modal-title">✏️ Update Enquiry Status</div>
-      <div class="modal-sub" id="modalStudentInfo">Updating status for student...</div>
+    <div class="modal">
+      <button class="modal-close" id="closeStatusModal"></button>
+      <div class="modal-title">Update Lead Progression</div>
       <input type="hidden" id="modalEnquiryId">
       <div class="form-group">
-        <label class="form-label">New Status</label>
-        <select class="form-input" id="modalStatus">
-          <option value="Pending">🟡 Pending</option>
-          <option value="Contacted">🔵 Contacted</option>
-          <option value="Converted">🟢 Converted — Admitted!</option>
-          <option value="Not Interested">🔴 Not Interested</option>
+        <label class="form-label">Update Status</label>
+        <select class="form-select" id="modalStatus">
+          <option>Pending</option>
+          <option>Contacted</option>
+          <option>Converted</option>
+          <option>Not Interested</option>
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">Notes / Remarks (optional)</label>
-        <textarea class="form-input" id="modalNotes" rows="3" style="resize:vertical"
-          placeholder="Add any notes about this enquiry..."></textarea>
+        <label class="form-label">Counselor Notes</label>
+        <textarea class="form-textarea" id="modalNotes" placeholder="Add details about the conversation..."
+          style="min-height:100px"></textarea>
       </div>
-      <div class="modal-actions">
-        <button class="modal-action-btn modal-cancel" onclick="closeModal()">Cancel</button>
-        <button class="modal-action-btn modal-save" onclick="saveStatus()" id="saveStatusBtn">💾 Save Status</button>
+      <div style="display:flex;gap:12px">
+        <button class="btn btn-primary" style="flex:1" id="saveStatusBtn">Save Progress</button>
+        <button class="btn" style="flex:1;background:var(--gray-100);color:var(--gray-600)"
+          id="dismissStatusModal">Dismiss</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast"></div>
+  <!-- DETAILS INSPECTOR MODAL -->
+  <div class="modal-overlay" id="detailsModal">
+    <div class="modal" style="max-width:600px">
+      <button class="modal-close" id="closeDetailsModal"></button>
+      <div class="modal-title">Student Profile Context</div>
+      <div id="detailsModalBody"></div>
+    </div>
+  </div>
 
   <script>
-    // ========== CONFIG ==========
-    const API = (!window.location.hostname || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    // ============ CONFIG ============
+    const API_BASE = (!window.location.hostname || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
       ? 'http://localhost:5000/api'
       : `${window.location.origin}/api`;
 
-    let authToken = localStorage.getItem('ambipath_admin_token');
-    let currentPage = 1;
-    let searchTimer = null;
+    let authToken = localStorage.getItem('ambipath_token');
+    let currentUser = JSON.parse(localStorage.getItem('ambipath_user') || 'null');
+    let leadsPage = 1;
 
-    // ========== INIT ==========
-    if (authToken) {
-      showDashboard();
-      loadDashboard();
-      loadEnquiries(1);
+    // ============ UTILS ============
+    function sanitizeHTML(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
     }
 
-    // ========== API HELPER ==========
-    async function api(path, method = 'GET', body = null) {
-      const opts = {
-        method,
-        headers: {
-          'Content-Type': 'application/json',
-          ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {})
-        }
-      };
+    function showAlert(id, type, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `alert alert-${type}`;
+      el.innerHTML = (type === 'success' ? '✅ ' : '❌ ') + msg;
+      el.style.display = 'flex';
+      setTimeout(() => { el.style.display = 'none'; }, 6000);
+    }
+
+    async function apiCall(endpoint, method = 'GET', body = null) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+      const opts = { method, headers };
       if (body) opts.body = JSON.stringify(body);
       try {
-        const res = await fetch(`${API}${path}`, opts);
+        const res = await fetch(API_BASE + endpoint, opts);
+        if (res.status === 401) { doLogout(); return { ok: false, data: { message: 'Session expired.' } }; }
         const data = await res.json();
-        return { ok: res.ok, data, status: res.status };
+        return { ok: res.ok, data };
       } catch (e) {
-        return { ok: false, data: { message: 'Cannot connect to server.' }, status: 0 };
+        return { ok: false, data: { message: 'Network error.' } };
       }
     }
 
-    // ========== AUTH ==========
-    async function doAdminLogin() {
-      const email = document.getElementById('adminEmail').value.trim();
-      const password = document.getElementById('adminPassword').value;
+    // ============ NAVIGATION ============
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + page);
+      if (target) {
+        target.classList.add('active');
+        if (page === 'admin') loadDashboard();
+      }
+    }
+
+    // ============ AUTH ============
+    async function submitLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) { showAlert('loginAlert', 'error', 'Missing credentials.'); return; }
+
       const btn = document.getElementById('loginBtn');
-      const alert = document.getElementById('loginAlert');
-      alert.style.display = 'none';
-      if (!email || !password) { showLoginAlert('Please enter email and password.'); return; }
-      btn.innerHTML = '<span class="spinner"></span> Signing in...'; btn.disabled = true;
-      const { ok, data } = await api('/auth/login', 'POST', { email, password });
-      btn.innerHTML = '🔐 Sign In to Admin'; btn.disabled = false;
-      if (ok && data.user?.role === 'admin') {
+      const originalText = btn.textContent;
+      btn.textContent = 'Authenticating...';
+      btn.disabled = true;
+
+      const { ok, data } = await apiCall('/auth/login', 'POST', { email, password });
+
+      btn.textContent = originalText;
+      btn.disabled = false;
+
+      if (ok && data.user.role === 'admin') {
         authToken = data.token;
-        localStorage.setItem('ambipath_admin_token', authToken);
-        showDashboard();
-        loadDashboard();
-        loadEnquiries(1);
-      } else if (ok && data.user?.role !== 'admin') {
-        showLoginAlert('Access denied. This account is not an admin.');
+        currentUser = data.user;
+        localStorage.setItem('ambipath_token', data.token);
+        localStorage.setItem('ambipath_user', JSON.stringify(data.user));
+        showPage('admin');
+      } else if (ok) {
+        showAlert('loginAlert', 'error', 'Unauthorized. Only admins can access this portal.');
       } else {
-        showLoginAlert(data.message || 'Login failed. Check credentials.');
+        showAlert('loginAlert', 'error', data.message || 'Login failed.');
       }
     }
 
-    function showLoginAlert(msg) {
-      const el = document.getElementById('loginAlert');
-      el.textContent = '⚠️ ' + msg;
-      el.style.display = 'block';
-      el.className = 'alert-error';
-    }
-
-    function doAdminLogout() {
+    function doLogout() {
       authToken = null;
-      localStorage.removeItem('ambipath_admin_token');
-      document.getElementById('dashboard').style.display = 'none';
-      document.getElementById('loginScreen').style.display = 'flex';
+      currentUser = null;
+      localStorage.removeItem('ambipath_token');
+      localStorage.removeItem('ambipath_user');
+      location.reload();
     }
 
-    function showDashboard() {
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'block';
+    // ============ DASHBOARD ============
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('[id^="admin-tab-"]').forEach(t => t.style.display = 'none');
+      const target = document.getElementById('admin-tab-' + tab);
+      if (target) target.style.display = 'block';
+
+      document.querySelectorAll('.admin-sidebar-item').forEach(i => i.classList.remove('active'));
+
+      if (btn) btn.classList.add('active');
+      else {
+        // Auto-select sidebar button visually
+        const items = document.querySelectorAll('.admin-sidebar-item');
+        items.forEach(item => {
+          if (item.getAttribute('data-tab') === tab) item.classList.add('active');
+        });
+      }
+
+      if (tab === 'dashboard') loadDashboard();
+      if (tab === 'leads') loadLeads();
+      if (tab === 'users') loadUsers();
+      if (tab === 'logins') loadLogins();
     }
 
-    // ========== DASHBOARD ==========
     async function loadDashboard() {
-      const { ok, data } = await api('/admin/dashboard');
+      if (!authToken) return;
+      const welcome = document.getElementById('welcomeTitle');
+      if (welcome) welcome.textContent = `Welcome, ${currentUser.name.split(' ')[0]}!`;
+
+      const { ok, data } = await apiCall('/admin/dashboard');
       if (!ok) return;
-      const s = data.stats;
-      document.getElementById('stat-total').textContent = s.totalLeads;
-      document.getElementById('stat-today').textContent = s.todayLeads;
-      document.getElementById('stat-pending').textContent = s.pendingLeads;
-      document.getElementById('stat-contacted').textContent = s.contactedLeads;
-      document.getElementById('stat-converted').textContent = s.convertedLeads;
-      document.getElementById('stat-users').textContent = s.totalUsers;
-      // Recent leads table
-      renderEnquiryRows(data.recentLeads, 'recentTable', true);
-    }
 
-    // ========== ENQUIRIES ==========
-    async function loadEnquiries(page = 1) {
-      currentPage = page;
-      const status = document.getElementById('statusFilter')?.value || 'All';
-      const search = document.getElementById('searchInput')?.value || '';
-      const params = new URLSearchParams({ page, limit: 15, ...(status !== 'All' && { status }), ...(search && { search }) });
-      const { ok, data } = await api(`/admin/enquiries?${params}`);
-      if (!ok) { document.getElementById('enquiriesTable').innerHTML = errorRow(8, 'Failed to load. Check if backend is running.'); return; }
-      const { enquiries, pagination } = data;
-      document.getElementById('enquiryCount').textContent = `${pagination.total} total enquiry${pagination.total !== 1 ? 's' : ''}`;
-      renderEnquiryRows(enquiries, 'enquiriesTable', false);
-      renderPagination(pagination, 'enquiryPagination', loadEnquiries);
-    }
+      const statTotal = document.getElementById('statTotal');
+      if (statTotal) statTotal.textContent = data.stats.totalLeads;
+      document.getElementById('statPending').textContent = data.stats.pendingLeads;
+      document.getElementById('statContacted').textContent = data.stats.contactedLeads;
+      document.getElementById('statConverted').textContent = data.stats.convertedLeads;
+      document.getElementById('statUsers').textContent = data.stats.totalUsers;
 
-    function renderEnquiryRows(list, tableId, compact) {
-      const tbody = document.getElementById(tableId);
-      if (!list || !list.length) {
-        tbody.innerHTML = `<tr><td colspan="${compact ? 6 : 8}"><div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-title">No enquiries found</div><div class="empty-state-sub">Try changing filters or refreshing.</div></div></td></tr>`;
-        return;
+      if (data.recentLeads) {
+        const tbody = document.getElementById('recentLeadsTable');
+        tbody.innerHTML = data.recentLeads.map(l => `
+          <tr>
+            <td><strong>${sanitizeHTML(l.name)}</strong></td>
+            <td><a href="tel:${l.phone}" style="color:var(--indigo-600);text-decoration:none">${l.phone}</a></td>
+            <td>${sanitizeHTML(l.course)}</td>
+            <td><span class="status-badge status-${l.status.toLowerCase().replace(' ', '')}">${l.status}</span></td>
+            <td>${new Date(l.createdAt).toLocaleDateString('en-IN')}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="5" class="empty-state">No recent activity</td></tr>';
       }
-      const statusEmoji = { Pending: '🟡', Contacted: '🔵', Converted: '🟢', 'Not Interested': '🔴' };
-      tbody.innerHTML = list.map((e, i) => {
-        const statusKey = (e.status || 'Pending').replace(/\s+/g, '-');
-        const date = new Date(e.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-        if (compact) {
-          return `<tr>
-          <td><div class="td-name">${e.name}</div><div style="font-size:11px;color:var(--gray-400)">${e.email}</div></td>
-          <td class="td-course">${e.course}</td>
-          <td style="font-size:12px">${e.phone}</td>
-          <td><span class="status-pill status-${statusKey}">${statusEmoji[e.status] || '🟡'} ${e.status || 'Pending'}</span></td>
-          <td class="td-date">${date}</td>
-          <td><button class="action-btn save" onclick="openStatusModal('${e._id}','${e.name}','${e.status}')">✏️ Status</button></td>
-        </tr>`;
-        } else {
-          return `<tr>
-          <td style="color:var(--gray-400);font-size:12px">${(currentPage - 1) * 15 + i + 1}</td>
-          <td><div class="td-name">${e.name}</div><div style="font-size:11px;color:var(--gray-400)">${e.email}</div></td>
-          <td class="td-course">${e.course}</td>
-          <td style="font-size:12px">${e.phone}</td>
-          <td class="td-msg" title="${e.message || ''}">${e.message ? `"${e.message}"` : '<span style="color:var(--gray-300)">—</span>'}</td>
-          <td><span class="status-pill status-${statusKey}">${statusEmoji[e.status] || '🟡'} ${e.status || 'Pending'}</span></td>
-          <td class="td-date">${date}</td>
-          <td style="display:flex;gap:6px;align-items:center">
-            <button class="action-btn save" onclick="openStatusModal('${e._id}','${e.name}','${e.status}')">✏️ Status</button>
-            <button class="action-btn delete" onclick="deleteEnquiry('${e._id}')">🗑</button>
-          </td>
-        </tr>`;
+
+      // Render Charts
+      renderStatusChart(data.stats);
+      renderCourseChart(data.courseStats);
+    }
+
+    let statusChartObj = null;
+    let courseChartObj = null;
+
+    function renderStatusChart(stats) {
+      const ctx = document.getElementById('statusChart').getContext('2d');
+      if (statusChartObj) statusChartObj.destroy();
+      statusChartObj = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Pending', 'Contacted', 'Converted'],
+          datasets: [{
+            data: [stats.pendingLeads, stats.contactedLeads, stats.convertedLeads],
+            backgroundColor: ['#f59e0b', '#4f46e5', '#10b981'],
+            borderWidth: 0,
+            hoverOffset: 15
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20, font: { family: 'Plus Jakarta Sans', weight: 'bold' } } }
+          },
+          cutout: '70%'
         }
-      }).join('');
+      });
     }
 
-    function errorRow(cols, msg) {
-      return `<tr><td colspan="${cols}"><div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-title">${msg}</div></div></td></tr>`;
+    function renderCourseChart(courseStats) {
+      const ctx = document.getElementById('courseChart').getContext('2d');
+      if (courseChartObj) courseChartObj.destroy();
+
+      const topCourses = courseStats.slice(0, 7);
+      courseChartObj = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: topCourses.map(c => c._id || 'Unknown'),
+          datasets: [{
+            label: 'Enquiries',
+            data: topCourses.map(c => c.count),
+            backgroundColor: 'rgba(79, 70, 229, 0.8)',
+            borderRadius: 8,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, grid: { display: false }, ticks: { font: { weight: 'bold' } } },
+            y: { grid: { display: false }, ticks: { font: { weight: 'bold' } } }
+          }
+        }
+      });
     }
 
-    // ========== USERS ==========
-    async function loadUsers(page = 1) {
-      const search = document.getElementById('userSearchInput')?.value || '';
-      const params = new URLSearchParams({ page, limit: 12, ...(search && { search }) });
-      const { ok, data } = await api(`/admin/users?${params}`);
-      if (!ok) { document.getElementById('usersGrid').innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><div>Failed to load users.</div></div>'; return; }
-      const { users, pagination } = data;
-      document.getElementById('usersCount').textContent = `${pagination.total} registered student${pagination.total !== 1 ? 's' : ''}`;
-      if (!users || !users.length) {
-        document.getElementById('usersGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">👥</div><div class="empty-state-title">No users yet</div></div>';
-        return;
+    async function loadLeads() {
+      const searchBox = document.getElementById('leadsSearch');
+      const search = searchBox ? searchBox.value : '';
+      const statusBox = document.getElementById('leadsStatusFilter');
+      const status = statusBox ? statusBox.value : 'All';
+
+      const params = new URLSearchParams({ page: leadsPage, limit: 15 });
+      if (search) params.append('search', search);
+      if (status !== 'All') params.append('status', status);
+
+      const { ok, data } = await apiCall(`/admin/enquiries?${params}`);
+      if (!ok) return;
+
+      const tbody = document.getElementById('leadsTable');
+      window.cachedLeads = {};
+      tbody.innerHTML = data.enquiries.map(l => {
+        window.cachedLeads[l._id] = l;
+        return `
+          <tr>
+            <td><strong>${sanitizeHTML(l.name)}</strong></td>
+            <td><a href="tel:${l.phone}" style="color:var(--indigo-600);text-decoration:none;font-weight:700">${l.phone}</a><br><span style="font-size:11px;color:var(--gray-400)">${sanitizeHTML(l.email)}</span></td>
+            <td style="font-size:13px">${sanitizeHTML(l.course)}</td>
+            <td><span class="status-badge status-${l.status.toLowerCase().replace(' ', '')}">${l.status}</span></td>
+            <td style="font-size:12px">${new Date(l.createdAt).toLocaleDateString('en-IN')}</td>
+            <td>
+              <div style="display:flex;gap:6px">
+                <button class="btn action-view-btn" data-id="${l._id}" style="background:var(--indigo-50);color:var(--indigo-700);padding:6px 12px;font-size:11px">View</button>
+                <button class="btn action-status-btn" data-id="${l._id}" data-status="${l.status}" style="background:#fef3c7;color:#92400e;padding:6px 12px;font-size:11px">Update</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="6" class="empty-state">No enquiries found</td></tr>';
+
+      // Attach dynamic listeners for table buttons
+      document.querySelectorAll('.action-view-btn').forEach(b => {
+        b.addEventListener('click', () => openDetailsModal(b.getAttribute('data-id')));
+      });
+      document.querySelectorAll('.action-status-btn').forEach(b => {
+        b.addEventListener('click', () => openStatusModal(b.getAttribute('data-id'), b.getAttribute('data-status')));
+      });
+
+      if (data.pagination) {
+        const { pages, page } = data.pagination;
+        const pag = document.getElementById('leadsPagination');
+        let html = '';
+        for (let i = 1; i <= pages; i++)
+          html += `<button class="page-btn pg-num ${i === page ? 'active' : ''}" data-page="${i}">${i}</button>`;
+        pag.innerHTML = html;
+
+        document.querySelectorAll('.pg-num').forEach(b => {
+          b.addEventListener('click', () => { leadsPage = parseInt(b.getAttribute('data-page')); loadLeads(); });
+        });
       }
-      document.getElementById('usersGrid').innerHTML = users.map(u => {
-        const initial = (u.name || '?')[0].toUpperCase();
-        const joined = new Date(u.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
-        const avatarContent = u.avatar ? `<img src="${u.avatar}" alt="${u.name}">` : initial;
-        return `<div class="user-card">
-        <div class="user-card-top">
-          <div class="user-avatar">${avatarContent}</div>
-          <div><div class="user-name">${u.name}</div><div class="user-email">${u.email}</div></div>
-        </div>
-        <div class="user-details">
-          <div class="user-detail-item"><label>Phone</label><span>${u.phone}</span></div>
-          <div class="user-detail-item"><label>Joined</label><span>${joined}</span></div>
-          <div class="user-detail-item"><label>City</label><span>${u.city || '—'}</span></div>
-          <div class="user-detail-item"><label>Stream</label><span>${u.stream || '—'}</span></div>
-          ${u.education ? `<div class="user-detail-item" style="grid-column:1/-1"><label>Education</label><span>${u.education}</span></div>` : ''}
-        </div>
-      </div>`;
-      }).join('');
-      renderPagination(pagination, 'usersPagination', loadUsers);
     }
 
-    // ========== STATUS MODAL ==========
-    function openStatusModal(id, name, currentStatus) {
+    async function loadUsers() {
+      const searchBox = document.getElementById('usersSearch');
+      const search = searchBox ? searchBox.value : '';
+      const { ok, data } = await apiCall(`/admin/users?search=${search}`);
+      if (!ok) return;
+      document.getElementById('usersTable').innerHTML = data.users.map(u => `
+        <tr>
+          <td><strong>${sanitizeHTML(u.name)}</strong></td>
+          <td>${sanitizeHTML(u.email)}</td>
+          <td>${u.phone || 'N/A'}</td>
+          <td>${new Date(u.createdAt).toLocaleDateString('en-IN')}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" class="empty-state">No users matched</td></tr>';
+    }
+
+    async function loadLogins() {
+      const searchBox = document.getElementById('loginsSearch');
+      const search = searchBox ? searchBox.value : '';
+      const { ok, data } = await apiCall(`/admin/logins?search=${search}`);
+      if (!ok) return;
+      document.getElementById('loginsTable').innerHTML = data.users.map(u => `
+        <tr>
+          <td><strong>${sanitizeHTML(u.name)}</strong></td>
+          <td>${sanitizeHTML(u.email)}</td>
+          <td>${u.phone || 'N/A'}</td>
+          <td>${u.lastLogin ? new Date(u.lastLogin).toLocaleString('en-IN') : 'N/A'}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" class="empty-state">No login activity</td></tr>';
+    }
+
+    // ============ MODAL LOGIC ============
+    function openStatusModal(id, status) {
       document.getElementById('modalEnquiryId').value = id;
-      document.getElementById('modalStudentInfo').textContent = `Updating enquiry for: ${name}`;
-      document.getElementById('modalStatus').value = currentStatus || 'Pending';
+      document.getElementById('modalStatus').value = status;
       document.getElementById('modalNotes').value = '';
       document.getElementById('statusModal').classList.add('open');
     }
+    function closeModal() { document.getElementById('statusModal').classList.remove('open'); }
 
-    function closeModal() {
-      document.getElementById('statusModal').classList.remove('open');
-    }
-
-    document.getElementById('statusModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
-
-    async function saveStatus() {
+    async function updateStatus() {
       const id = document.getElementById('modalEnquiryId').value;
       const status = document.getElementById('modalStatus').value;
-      const notes = document.getElementById('modalNotes').value.trim();
-      const btn = document.getElementById('saveStatusBtn');
-      btn.innerHTML = '<span class="spinner" style="border-top-color:white;border-color:rgba(255,255,255,.3);border-top-color:white"></span> Saving...';
-      btn.disabled = true;
-      const { ok, data } = await api(`/admin/enquiries/${id}/status`, 'PATCH', { status, notes });
-      btn.innerHTML = '💾 Save Status'; btn.disabled = false;
-      if (ok) {
-        closeModal();
-        showToast(`✅ Status updated to "${status}"`);
-        loadDashboard();
-        loadEnquiries(currentPage);
+      const notes = document.getElementById('modalNotes').value;
+      const { ok } = await apiCall(`/admin/enquiries/${id}/status`, 'PATCH', { status, notes });
+      if (ok) { closeModal(); loadLeads(); loadDashboard(); }
+      else { alert('Failed to update status.'); }
+    }
+
+    function openDetailsModal(id) {
+      const l = window.cachedLeads[id]; if (!l) return;
+      document.getElementById('detailsModalBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+          <div style="background:var(--indigo-50);padding:14px;border-radius:12px"><div style="font-size:11px;font-weight:700;color:var(--indigo-400);text-transform:uppercase;margin-bottom:4px">Student</div><div style="font-weight:800;font-size:16px">${sanitizeHTML(l.name)}</div></div>
+          <div style="background:var(--indigo-50);padding:14px;border-radius:12px"><div style="font-size:11px;font-weight:700;color:var(--indigo-400);text-transform:uppercase;margin-bottom:4px">Contact</div><div style="font-weight:800;font-size:16px">${l.phone}</div></div>
+        </div>
+        <div style="background:var(--gray-50);padding:16px;border-radius:12px;margin-bottom:16px">
+          <div style="font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;margin-bottom:4px">Course Interest</div>
+          <div style="font-weight:700">${sanitizeHTML(l.course)}</div>
+        </div>
+        <div style="border:1px solid var(--gray-100);padding:16px;border-radius:12px;margin-bottom:16px">
+          <div style="font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;margin-bottom:4px">Original Message</div>
+          <p style="font-size:14px;line-height:1.6">${sanitizeHTML(l.message || 'No message provided.')}</p>
+        </div>
+        <div style="border:1px dashed var(--gray-200);padding:16px;border-radius:12px">
+          <div style="font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;margin-bottom:4px">Internal Counselor Notes</div>
+          <p style="font-size:14px;color:var(--gray-600)">${sanitizeHTML(l.notes || 'No internal notes.')}</p>
+        </div>
+      `;
+      document.getElementById('detailsModal').classList.add('open');
+    }
+    function closeDetailsModal() { document.getElementById('detailsModal').classList.remove('open'); }
+
+    // ============ EXPORTS ============
+    async function exportLeadsCSV() {
+      const res = await fetch(`${API_BASE}/admin/enquiries/export/csv`, { headers: { 'Authorization': `Bearer ${authToken}` } });
+      const blob = await res.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ambipath-leads-${Date.now()}.csv`;
+      a.click();
+    }
+    async function exportUsersCSV() {
+      const res = await fetch(`${API_BASE}/admin/users/export/csv`, { headers: { 'Authorization': `Bearer ${authToken}` } });
+      const blob = await res.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ambipath-users-${Date.now()}.csv`;
+      a.click();
+    }
+
+    // ============ EVENT LISTENERS ============
+    document.addEventListener('DOMContentLoaded', () => {
+      // Login Form
+      const loginForm = document.getElementById('loginForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => { e.preventDefault(); submitLogin(); });
+      }
+
+      // Sidebar Links
+      document.querySelectorAll('.admin-sidebar-item[data-tab]').forEach(item => {
+        item.addEventListener('click', () => switchAdminTab(item.getAttribute('data-tab'), item));
+      });
+
+      // Special Buttons
+      const exportLeads = document.getElementById('sidebarExportLeads');
+      if (exportLeads) exportLeads.addEventListener('click', exportLeadsCSV);
+
+      const logoutBtn = document.getElementById('sidebarLogout');
+      if (logoutBtn) logoutBtn.addEventListener('click', doLogout);
+
+      const viewAllLeads = document.getElementById('viewAllLeadsBtn');
+      if (viewAllLeads) viewAllLeads.addEventListener('click', () => switchAdminTab('leads'));
+
+      const leadsSearch = document.getElementById('leadsSearch');
+      if (leadsSearch) leadsSearch.addEventListener('input', loadLeads);
+
+      const statusFilter = document.getElementById('leadsStatusFilter');
+      if (statusFilter) statusFilter.addEventListener('change', loadLeads);
+
+      const leadsExport = document.getElementById('exportLeadsBtn');
+      if (leadsExport) leadsExport.addEventListener('click', exportLeadsCSV);
+
+      const usersSearch = document.getElementById('usersSearch');
+      if (usersSearch) usersSearch.addEventListener('input', loadUsers);
+
+      const usersExport = document.getElementById('exportUsersBtn');
+      if (usersExport) usersExport.addEventListener('click', exportUsersCSV);
+
+      const loginsSearch = document.getElementById('loginsSearch');
+      if (loginsSearch) loginsSearch.addEventListener('input', loadLogins);
+
+      // Modal Controls
+      const closeSM = document.getElementById('closeStatusModal');
+      if (closeSM) closeSM.addEventListener('click', closeModal);
+
+      const dismissSM = document.getElementById('dismissStatusModal');
+      if (dismissSM) dismissSM.addEventListener('click', closeModal);
+
+      const saveStatus = document.getElementById('saveStatusBtn');
+      if (saveStatus) saveStatus.addEventListener('click', updateStatus);
+
+      const closeDM = document.getElementById('closeDetailsModal');
+      if (closeDM) closeDM.addEventListener('click', closeDetailsModal);
+
+      // Startup
+      if (authToken && currentUser && currentUser.role === 'admin') {
+        showPage('admin');
       } else {
-        showToast('❌ Failed: ' + (data.message || 'Server error'), true);
+        showPage('login');
       }
-    }
+    });
 
-    // ========== DELETE ==========
-    async function deleteEnquiry(id) {
-      if (!confirm('Delete this enquiry permanently? This cannot be undone.')) return;
-      const { ok, data } = await api(`/admin/enquiries/${id}`, 'DELETE');
-      if (ok) { showToast('🗑 Enquiry deleted'); loadDashboard(); loadEnquiries(currentPage); }
-      else showToast('❌ Failed: ' + data.message, true);
-    }
-
-    // ========== EXPORT CSV ==========
-    async function exportCSV() {
-      try {
-        const res = await fetch(`${API}/admin/enquiries/export/csv`, { headers: { 'Authorization': `Bearer ${authToken}` } });
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = `ambipath-leads-${Date.now()}.csv`;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('📥 CSV exported successfully!');
-      } catch (e) { showToast('❌ Export failed.', true); }
-    }
-
-    // ========== NAV / VIEW SWITCH ==========
-    function switchView(view, btn) {
-      document.querySelectorAll('.admin-view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.sidebar-nav-item').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + view).classList.add('active');
-      if (btn) btn.classList.add('active');
-      if (view === 'enquiries') loadEnquiries(1);
-      if (view === 'users') loadUsers(1);
-      if (view === 'overview') loadDashboard();
-    }
-
-    // ========== PAGINATION ==========
-    function renderPagination(pagination, containerId, loadFn) {
-      const el = document.getElementById(containerId);
-      if (!el || pagination.pages <= 1) { if (el) el.innerHTML = ''; return; }
-      let html = `<span class="page-info">Page ${pagination.page} of ${pagination.pages}</span>`;
-      if (pagination.page > 1) html += `<button class="page-btn" onclick="${loadFn.name}(${pagination.page - 1})">←</button>`;
-      for (let p = Math.max(1, pagination.page - 2); p <= Math.min(pagination.pages, pagination.page + 2); p++) {
-        html += `<button class="page-btn${p === pagination.page ? ' active' : ''}" onclick="${loadFn.name}(${p})">${p}</button>`;
-      }
-      if (pagination.page < pagination.pages) html += `<button class="page-btn" onclick="${loadFn.name}(${pagination.page + 1})">→</button>`;
-      el.innerHTML = html;
-    }
-
-    // ========== SEARCH DEBOUNCE ==========
-    function debounceSearch() { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadEnquiries(1), 400); }
-    function debounceUserSearch() { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadUsers(1), 400); }
-
-    // ========== TOAST ==========
-    function showToast(msg, isError = false) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.background = isError ? '#dc2626' : '#0f172a';
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3000);
-    }
   </script>
 </body>
 

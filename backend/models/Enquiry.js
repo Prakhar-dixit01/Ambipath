@@ -1,68 +1,110 @@
-const mongoose = require('mongoose');
+const db = require('../db/database');
+const { v4: uuidv4 } = require('uuid');
 
-const enquirySchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: [true, 'Name is required'],
-    trim: true
+const Enquiry = {
+  create({ name, phone, email, course, message = '', source = 'Website' }) {
+    const id = uuidv4();
+    const now = new Date().toISOString();
+    db.prepare(`
+      INSERT INTO enquiries (id, name, phone, email, course, message, source, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(id, name, phone, email.toLowerCase().trim(), course, message || '', source, now, now);
+    return Enquiry.findById(id);
   },
-  phone: {
-    type: String,
-    required: [true, 'Phone number is required'],
-    match: [/^[6-9]\d{9}$/, 'Please enter a valid 10-digit Indian mobile number']
+
+  findById(id) {
+    const row = db.prepare('SELECT * FROM enquiries WHERE id = ?').get(id);
+    return row ? Enquiry._format(row) : null;
   },
-  email: {
-    type: String,
-    required: [true, 'Email is required'],
-    lowercase: true,
-    trim: true,
-    match: [/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/, 'Please enter a valid email']
+
+  findByEmail(email) {
+    const rows = db.prepare("SELECT * FROM enquiries WHERE LOWER(email) = LOWER(?) ORDER BY created_at DESC").all(email);
+    return rows.map(Enquiry._format);
   },
-  course: {
-    type: String,
-    required: [true, 'Course interest is required'],
-    enum: [
-      'After 10th',
-      '10th Direct Admission',
-      'After 12th - Science',
-      'After 12th - Commerce',
-      'After 12th - Arts',
-      '12th Direct Admission',
-      'Undergraduate Programs',
-      'Postgraduate Programs',
-      'Professional Courses',
-      'Study Abroad',
-      'Career Counseling',
-      'Other'
-    ]
+
+  findAll({ status, course, search, page = 1, limit = 20 } = {}) {
+    let where = '1=1';
+    const params = [];
+    if (status && status !== 'All') { where += ' AND status = ?'; params.push(status); }
+    if (course && course !== 'All') { where += ' AND course = ?'; params.push(course); }
+    if (search) {
+      where += ' AND (name LIKE ? OR email LIKE ? OR phone LIKE ?)';
+      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+    }
+    const total = db.prepare(`SELECT COUNT(*) as c FROM enquiries WHERE ${where}`).get(...params).c;
+    const rows = db.prepare(`SELECT * FROM enquiries WHERE ${where} ORDER BY created_at DESC LIMIT ? OFFSET ?`)
+      .all(...params, parseInt(limit), (parseInt(page) - 1) * parseInt(limit));
+    return { enquiries: rows.map(Enquiry._format), total };
   },
-  message: {
-    type: String,
-    trim: true,
-    maxlength: [500, 'Message cannot exceed 500 characters']
+
+  findAllRaw() {
+    return db.prepare('SELECT * FROM enquiries ORDER BY created_at DESC').all().map(Enquiry._format);
   },
-  status: {
-    type: String,
-    enum: ['Pending', 'Contacted', 'Converted', 'Not Interested'],
-    default: 'Pending'
+
+  count(conditions = {}) {
+    let where = '1=1';
+    const params = [];
+    if (conditions.status) { where += ' AND status = ?'; params.push(conditions.status); }
+    if (conditions.createdAtGte) { where += ' AND created_at >= ?'; params.push(conditions.createdAtGte); }
+    return db.prepare(`SELECT COUNT(*) as c FROM enquiries WHERE ${where}`).get(...params).c;
   },
-  notes: {
-    type: String,
-    trim: true
+
+  updateStatus(id, { status, notes }) {
+    const now = new Date().toISOString();
+    const fields = ['status = ?', 'updated_at = ?'];
+    const params = [status, now];
+    if (notes !== undefined) { fields.push('notes = ?'); params.push(notes); }
+    params.push(id);
+    db.prepare(`UPDATE enquiries SET ${fields.join(', ')} WHERE id = ?`).run(...params);
+    return Enquiry.findById(id);
   },
-  assignedTo: {
-    type: String,
-    trim: true
+
+  delete(id) {
+    const enquiry = Enquiry.findById(id);
+    db.prepare('DELETE FROM enquiries WHERE id = ?').run(id);
+    return enquiry;
   },
-  source: {
-    type: String,
-    default: 'Website'
+
+  // Course-wise group
+  groupByCourse() {
+    return db.prepare("SELECT course as _id, COUNT(*) as count FROM enquiries GROUP BY course ORDER BY count DESC").all();
+  },
+
+  groupByStatus() {
+    return db.prepare("SELECT status as _id, COUNT(*) as count FROM enquiries GROUP BY status").all();
+  },
+
+  leadTrend(fromDate) {
+    return db.prepare(`
+      SELECT strftime('%Y-%m-%d', created_at) as _id, COUNT(*) as count 
+      FROM enquiries WHERE created_at >= ? 
+      GROUP BY strftime('%Y-%m-%d', created_at) 
+      ORDER BY _id ASC
+    `).all(fromDate);
+  },
+
+  recentLeads(limit = 5) {
+    return db.prepare('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT ?').all(limit).map(Enquiry._format);
+  },
+
+  _format(row) {
+    if (!row) return null;
+    return {
+      _id: row.id,
+      id: row.id,
+      name: row.name,
+      phone: row.phone,
+      email: row.email,
+      course: row.course,
+      message: row.message || '',
+      status: row.status,
+      notes: row.notes || '',
+      assignedTo: row.assigned_to || '',
+      source: row.source || 'Website',
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    };
   }
-}, { timestamps: true });
+};
 
-// Index for faster queries
-enquirySchema.index({ status: 1, createdAt: -1 });
-enquirySchema.index({ email: 1 });
-enquirySchema.index({ phone: 1 });
-
-module.exports = mongoose.model('Enquiry', enquirySchema);
+module.exports = Enquiry;

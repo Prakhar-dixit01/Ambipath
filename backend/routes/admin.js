@@ -2,35 +2,48 @@ const express = require('express');
 const router = express.Router();
 const Enquiry = require('../models/Enquiry');
 const User = require('../models/User');
+const Audit = require('../models/Audit');
+const Appointment = require('../models/Appointment');
+const Blog = require('../models/Blog');
+const Testimonial = require('../models/Testimonial');
 const { protect, adminOnly } = require('../middleware/auth');
+
+// Utility to create audit log
+const createAuditLog = (req, action, entityId = null, entityType = null, details = null) => {
+  try {
+    Audit.create({
+      action,
+      adminId: req.user._id || req.user.id || 'admin',
+      adminEmail: req.user.email,
+      entityId,
+      entityType,
+      details,
+      ip: req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress,
+    });
+  } catch (err) {
+    console.error('Audit Logging Error:', err);
+  }
+};
 
 // All admin routes require authentication + admin role
 router.use(protect, adminOnly);
 
 // @route   GET /api/admin/dashboard
-// @desc    Dashboard stats
-// @access  Admin
 router.get('/dashboard', async (req, res) => {
   try {
-    const [totalLeads, pendingLeads, contactedLeads, convertedLeads, totalUsers, todayLeads] = await Promise.all([
-      Enquiry.countDocuments(),
-      Enquiry.countDocuments({ status: 'Pending' }),
-      Enquiry.countDocuments({ status: 'Contacted' }),
-      Enquiry.countDocuments({ status: 'Converted' }),
-      User.countDocuments({ role: 'student' }),
-      Enquiry.countDocuments({
-        createdAt: { $gte: new Date(new Date().setHours(0, 0, 0, 0)) }
-      })
-    ]);
+    const totalLeads = Enquiry.count();
+    const pendingLeads = Enquiry.count({ status: 'Pending' });
+    const contactedLeads = Enquiry.count({ status: 'Contacted' });
+    const convertedLeads = Enquiry.count({ status: 'Converted' });
+    const totalUsers = User.count({ role: 'student' });
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    const todayLeads = Enquiry.count({ createdAtGte: todayStart.toISOString() });
 
-    // Course-wise breakdown
-    const courseStats = await Enquiry.aggregate([
-      { $group: { _id: '$course', count: { $sum: 1 } } },
-      { $sort: { count: -1 } }
-    ]);
+    const courseStats = Enquiry.groupByCourse();
+    const recentLeads = Enquiry.recentLeads(5);
 
-    // Recent 5 leads
-    const recentLeads = await Enquiry.find().sort({ createdAt: -1 }).limit(5);
+    createAuditLog(req, 'Dashboard Viewed');
 
     res.json({
       success: true,
@@ -39,47 +52,30 @@ router.get('/dashboard', async (req, res) => {
       recentLeads
     });
   } catch (error) {
+    console.error('Dashboard error:', error);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
 
 // @route   GET /api/admin/enquiries
-// @desc    Get all enquiries with filters
-// @access  Admin
 router.get('/enquiries', async (req, res) => {
   try {
     const { status, course, page = 1, limit = 20, search } = req.query;
-    const query = {};
-
-    if (status && status !== 'All') query.status = status;
-    if (course && course !== 'All') query.course = course;
-    if (search) {
-      query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { phone: { $regex: search, $options: 'i' } }
-      ];
-    }
-
-    const total = await Enquiry.countDocuments(query);
-    const enquiries = await Enquiry.find(query)
-      .sort({ createdAt: -1 })
-      .skip((page - 1) * limit)
-      .limit(parseInt(limit));
+    const { enquiries, total } = Enquiry.findAll({ status, course, page, limit, search });
 
     res.json({
       success: true,
       enquiries,
       pagination: { total, page: parseInt(page), pages: Math.ceil(total / limit), limit: parseInt(limit) }
     });
+
+    createAuditLog(req, 'Enquiries Viewed', null, 'Enquiry', `Filters: status=${status}, course=${course}, search=${search}`);
   } catch (error) {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
 
 // @route   PATCH /api/admin/enquiries/:id/status
-// @desc    Update enquiry status
-// @access  Admin
 router.patch('/enquiries/:id/status', async (req, res) => {
   try {
     const { status, notes } = req.body;
@@ -89,16 +85,12 @@ router.patch('/enquiries/:id/status', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid status' });
     }
 
-    const enquiry = await Enquiry.findByIdAndUpdate(
-      req.params.id,
-      { status, ...(notes && { notes }) },
-      { new: true, runValidators: true }
-    );
-
+    const enquiry = Enquiry.updateStatus(req.params.id, { status, notes });
     if (!enquiry) {
       return res.status(404).json({ success: false, message: 'Enquiry not found' });
     }
 
+    createAuditLog(req, 'Enquiry Status Updated', enquiry._id, 'Enquiry', `New status: ${status}`);
     res.json({ success: true, message: 'Status updated', enquiry });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Server error' });
@@ -106,14 +98,13 @@ router.patch('/enquiries/:id/status', async (req, res) => {
 });
 
 // @route   DELETE /api/admin/enquiries/:id
-// @desc    Delete enquiry
-// @access  Admin
 router.delete('/enquiries/:id', async (req, res) => {
   try {
-    const enquiry = await Enquiry.findByIdAndDelete(req.params.id);
+    const enquiry = Enquiry.delete(req.params.id);
     if (!enquiry) {
       return res.status(404).json({ success: false, message: 'Enquiry not found' });
     }
+    createAuditLog(req, 'Enquiry Deleted', req.params.id, 'Enquiry', `Enquiry of ${enquiry.name} removed`);
     res.json({ success: true, message: 'Enquiry deleted successfully' });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Server error' });
@@ -121,11 +112,9 @@ router.delete('/enquiries/:id', async (req, res) => {
 });
 
 // @route   GET /api/admin/enquiries/export/csv
-// @desc    Export enquiries as CSV
-// @access  Admin
 router.get('/enquiries/export/csv', async (req, res) => {
   try {
-    const enquiries = await Enquiry.find().sort({ createdAt: -1 });
+    const enquiries = Enquiry.findAllRaw();
 
     const csvHeader = 'Name,Phone,Email,Course,Status,Message,Date\n';
     const csvRows = enquiries.map(e => {
@@ -136,6 +125,8 @@ router.get('/enquiries/export/csv', async (req, res) => {
 
     const csv = csvHeader + csvRows;
 
+    createAuditLog(req, 'Enquiries Exported to CSV');
+
     res.setHeader('Content-Type', 'text/csv');
     res.setHeader('Content-Disposition', `attachment; filename=ambipath-leads-${Date.now()}.csv`);
     res.send(csv);
@@ -145,26 +136,10 @@ router.get('/enquiries/export/csv', async (req, res) => {
 });
 
 // @route   GET /api/admin/users
-// @desc    Get all registered students
-// @access  Admin
 router.get('/users', async (req, res) => {
   try {
     const { page = 1, limit = 20, search } = req.query;
-    const query = { role: 'student' };
-
-    if (search) {
-      query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { phone: { $regex: search, $options: 'i' } }
-      ];
-    }
-
-    const total = await User.countDocuments(query);
-    const users = await User.find(query)
-      .sort({ createdAt: -1 })
-      .skip((page - 1) * limit)
-      .limit(parseInt(limit));
+    const { users, total } = User.findAll({ role: 'student', search, page, limit });
 
     res.json({
       success: true,
@@ -175,12 +150,11 @@ router.get('/users', async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
+
 // @route   GET /api/admin/users/export/csv
-// @desc    Export registered users as CSV
-// @access  Admin
 router.get('/users/export/csv', async (req, res) => {
   try {
-    const users = await User.find({ role: 'student' }).sort({ createdAt: -1 });
+    const { users } = User.findAll({ role: 'student', limit: 100000 });
 
     const csvHeader = 'Name,Email,Phone,City,Stream,Education,Joined,Last Login\n';
     const csvRows = users.map(u => {
@@ -191,7 +165,6 @@ router.get('/users/export/csv', async (req, res) => {
     }).join('\n');
 
     const csv = csvHeader + csvRows;
-
     res.setHeader('Content-Type', 'text/csv');
     res.setHeader('Content-Disposition', `attachment; filename=ambipath-users-${Date.now()}.csv`);
     res.send(csv);
@@ -199,27 +172,12 @@ router.get('/users/export/csv', async (req, res) => {
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
+
 // @route   GET /api/admin/logins
-// @desc    Get users sorted by recent login activity
-// @access  Admin
 router.get('/logins', async (req, res) => {
   try {
     const { page = 1, limit = 20, search } = req.query;
-    const query = { role: 'student', lastLogin: { $exists: true, $ne: null } };
-
-    if (search) {
-      query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { phone: { $regex: search, $options: 'i' } }
-      ];
-    }
-
-    const total = await User.countDocuments(query);
-    const users = await User.find(query)
-      .sort({ lastLogin: -1 })
-      .skip((page - 1) * limit)
-      .limit(parseInt(limit));
+    const { users, total } = User.findWithRecentLogin({ search, page, limit });
 
     res.json({
       success: true,
@@ -227,6 +185,188 @@ router.get('/logins', async (req, res) => {
       pagination: { total, page: parseInt(page), pages: Math.ceil(total / limit) }
     });
   } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// ==================== APPOINTMENTS ====================
+
+// @route   GET /api/admin/appointments
+router.get('/appointments', async (req, res) => {
+  try {
+    const { status, page = 1, limit = 20 } = req.query;
+    const { appointments, total } = Appointment.findAll({ status, page, limit });
+    res.json({ success: true, appointments, pagination: { total, page: parseInt(page), pages: Math.ceil(total / limit) } });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// @route   PATCH /api/admin/appointments/:id
+router.patch('/appointments/:id', async (req, res) => {
+  try {
+    const { status, counselorNotes, meetingLink } = req.body;
+    const appointment = Appointment.update(req.params.id, { status, counselorNotes, meetingLink });
+    if (!appointment) return res.status(404).json({ success: false, message: 'Appointment not found' });
+
+    createAuditLog(req, 'Appointment Updated', appointment._id, 'Appointment', `Status: ${status}`);
+    res.json({ success: true, message: 'Appointment updated', appointment });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// @route   DELETE /api/admin/appointments/:id
+router.delete('/appointments/:id', async (req, res) => {
+  try {
+    const appointment = Appointment.delete(req.params.id);
+    if (!appointment) return res.status(404).json({ success: false, message: 'Not found' });
+    res.json({ success: true, message: 'Appointment deleted' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// ==================== BLOG ====================
+
+// @route   GET /api/admin/blog
+router.get('/blog', async (req, res) => {
+  try {
+    const posts = Blog.findAllAdmin();
+    res.json({ success: true, posts });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// @route   GET /api/admin/blog/:id
+router.get('/blog/:id', async (req, res) => {
+  try {
+    const post = Blog.findById(req.params.id);
+    if (!post) return res.status(404).json({ success: false, message: 'Not found' });
+    res.json({ success: true, post });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// @route   POST /api/admin/blog
+router.post('/blog', async (req, res) => {
+  try {
+    const { title, excerpt, content, category, tags, coverImage, author, isPublished } = req.body;
+    if (!title || !excerpt || !content) {
+      return res.status(400).json({ success: false, message: 'Title, excerpt and content are required' });
+    }
+    let slug = title.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+    const existing = Blog.findBySlugAny(slug);
+    if (existing) slug = `${slug}-${Date.now()}`;
+
+    const post = Blog.create({
+      title, slug, excerpt, content,
+      category: category || 'Career Guidance',
+      author: author || 'Ambipath Team',
+      tags: tags ? (typeof tags === 'string' ? tags.split(',').map(t => t.trim()) : tags) : [],
+      coverImage: coverImage || '',
+      isPublished: !!isPublished
+    });
+    createAuditLog(req, 'Blog Post Created', post._id, 'Blog', post.title);
+    res.status(201).json({ success: true, message: 'Article created!', post });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// @route   PATCH /api/admin/blog/:id
+router.patch('/blog/:id', async (req, res) => {
+  try {
+    const post = Blog.update(req.params.id, req.body);
+    if (!post) return res.status(404).json({ success: false, message: 'Not found' });
+    createAuditLog(req, 'Blog Post Updated', post._id, 'Blog', post.title);
+    res.json({ success: true, message: 'Article updated!', post });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// @route   DELETE /api/admin/blog/:id
+router.delete('/blog/:id', async (req, res) => {
+  try {
+    const post = Blog.delete(req.params.id);
+    if (!post) return res.status(404).json({ success: false, message: 'Not found' });
+    createAuditLog(req, 'Blog Post Deleted', req.params.id, 'Blog', post.title);
+    res.json({ success: true, message: 'Article deleted' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// ==================== TESTIMONIALS ====================
+
+// @route   GET /api/admin/testimonials
+router.get('/testimonials', async (req, res) => {
+  try {
+    const testimonials = Testimonial.findAll();
+    res.json({ success: true, testimonials });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// @route   PATCH /api/admin/testimonials/:id
+router.patch('/testimonials/:id', async (req, res) => {
+  try {
+    const { isApproved } = req.body;
+    const t = Testimonial.updateApproval(req.params.id, isApproved);
+    if (!t) return res.status(404).json({ success: false, message: 'Not found' });
+    res.json({ success: true, message: isApproved ? 'Approved!' : 'Rejected', testimonial: t });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// @route   DELETE /api/admin/testimonials/:id
+router.delete('/testimonials/:id', async (req, res) => {
+  try {
+    const t = Testimonial.delete(req.params.id);
+    if (!t) return res.status(404).json({ success: false, message: 'Not found' });
+    res.json({ success: true, message: 'Deleted' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+// ==================== ANALYTICS ====================
+
+// @route   GET /api/admin/analytics
+router.get('/analytics', async (req, res) => {
+  try {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const fromDate = thirtyDaysAgo.toISOString();
+
+    const leadTrend = Enquiry.leadTrend(fromDate);
+    const courseWise = Enquiry.groupByCourse();
+    const statusWise = Enquiry.groupByStatus();
+
+    const total = Enquiry.count();
+    const contacted = Enquiry.count({ status: 'Contacted' }) + Enquiry.count({ status: 'Converted' });
+    const converted = Enquiry.count({ status: 'Converted' });
+
+    const appointmentStats = Appointment.groupByStatus();
+
+    res.json({
+      success: true,
+      analytics: {
+        leadTrend,
+        courseWise,
+        statusWise,
+        conversionFunnel: { total, contacted, converted },
+        userTrend: [],
+        appointmentStats
+      }
+    });
+  } catch (error) {
+    console.error('Analytics error:', error);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });

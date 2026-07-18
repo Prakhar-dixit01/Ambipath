@@ -14,17 +14,16 @@ exports.protect = async (req, res, next) => {
       return res.status(401).json({ success: false, message: 'Not authorized. Please login.' });
     }
 
-    // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'ambipath_secret');
 
     // Check if admin (special case - not stored in DB)
     if (decoded.role === 'admin') {
-      req.user = { id: 'admin', email: decoded.email, role: 'admin' };
+      req.user = { _id: 'admin', id: 'admin', email: decoded.email, role: 'admin' };
       return next();
     }
 
     // Find user in DB
-    const user = await User.findById(decoded.id);
+    const user = User.findById(decoded.id);
     if (!user) {
       return res.status(401).json({ success: false, message: 'User no longer exists.' });
     }
